@@ -1,6 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:anim/decelerate_interpolator">
-    <alpha android:fromAlpha="0.0" android:toAlpha="1.0" android:duration="180" />
-    <translate android:fromYDelta="6%p" android:toYDelta="0" android:duration="220" />
-</set>
+PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHNldCB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiCiAgICBhbmRyb2lkOmludGVycG9sYXRvcj0iQGFuZHJvaWQ6YW5pbS9kZWNlbGVyYXRlX2ludGVycG9sYXRvciI+CiAgICA8YWxwaGEgYW5kcm9pZDpmcm9tQWxwaGE9IjAuMCIgYW5kcm9pZDp0b0FscGhhPSIxLjAiIGFuZHJvaWQ6ZHVyYXRpb249IjE4MCIgLz4KICAgIDx0cmFuc2xhdGUgYW5kcm9pZDpmcm9tWURlbHRhPSI2JXAiIGFuZHJvaWQ6dG9ZRGVsdGE9IjAiIGFuZHJvaWQ6ZHVyYXRpb249IjIyMCIgLz4KPC9zZXQ+Cg==

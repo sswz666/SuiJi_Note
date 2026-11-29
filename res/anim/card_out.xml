@@ -1,6 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<set xmlns:android="http://schemas.android.com/apk/res/android"
-    android:interpolator="@android:interpolator/accelerate_quint">
-    <alpha android:fromAlpha="1.0" android:toAlpha="0.0" android:duration="140" />
-    <translate android:fromYDelta="0dp" android:toYDelta="16dp" android:duration="160" />
-</set>
+PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHNldCB4bWxuczphbmRyb2lkPSJodHRwOi8vc2NoZW1hcy5hbmRyb2lkLmNvbS9hcGsvcmVzL2FuZHJvaWQiCiAgICBhbmRyb2lkOmludGVycG9sYXRvcj0iQGFuZHJvaWQ6aW50ZXJwb2xhdG9yL2FjY2VsZXJhdGVfcXVpbnQiPgogICAgPGFscGhhIGFuZHJvaWQ6ZnJvbUFscGhhPSIxLjAiIGFuZHJvaWQ6dG9BbHBoYT0iMC4wIiBhbmRyb2lkOmR1cmF0aW9uPSIxNDAiIC8+CiAgICA8dHJhbnNsYXRlIGFuZHJvaWQ6ZnJvbVlEZWx0YT0iMGRwIiBhbmRyb2lkOnRvWURlbHRhPSIxNmRwIiBhbmRyb2lkOmR1cmF0aW9uPSIxNjAiIC8+Cjwvc2V0Pgo=

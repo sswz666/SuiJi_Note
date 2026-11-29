@@ -1,16 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">随记</string>
-    <string name="hint">写点什么…</string>
-    <string name="done">完成</string>
-    <string name="clear">清除</string>
-    <string name="drawer">全部记录</string>
-    <string name="drawer_title">全部随记</string>
-    <string name="close">返回</string>
-    <string name="empty_card">空白卡片</string>
-    <string name="new_card">＋ 新建一张</string>
-    <string name="tip">左右滑动切换 · 点按卡片编辑</string>
-    <string name="cleared">已清除</string>
-    <string name="save_failed">保存失败</string>
-    <string name="tile_label">随记</string>
-</resources>
+PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPumaj+iusDwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJoaW50Ij7lhpnngrnku4DkuYjigKY8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iZG9uZSI+5a6M5oiQPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImNsZWFyIj7muIXpmaQ8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iZHJhd2VyIj7lhajpg6jorrDlvZU8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iZHJhd2VyX3RpdGxlIj7lhajpg6jpmo/orrA8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iY2xvc2UiPui/lOWbnjwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJlbXB0eV9jYXJkIj7nqbrnmb3ljaHniYc8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ibmV3X2NhcmQiPu+8iyDmlrDlu7rkuIDlvKA8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0idGlwIj7lt6blj7Pmu5HliqjliIfmjaIgwrcg54K55oyJ5Y2h54mH57yW6L6RPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImNsZWFyZWQiPuW3sua4hemZpDwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJzYXZlX2ZhaWxlZCI+5L+d5a2Y5aSx6LSlPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InRpbGVfbGFiZWwiPumaj+iusDwvc3RyaW5nPgoKICAgIDwhLS0g6K6+572u6aG1IC8g5qGM6Z2i5b+r5o235pa55byPIC0tPgogICAgPHN0cmluZyBuYW1lPSJzZXR0aW5nc190aXRsZSI+6K6+572uPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InNob3J0Y3V0X3NldHRpbmdzIj7orr7nva48L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2hvcnRjdXRfc2V0dGluZ3NfbG9uZyI+5Liq5oCn5YyW6K6+572uPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InNob3J0Y3V0X2Fib3V0Ij7lhbPkuo48L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2hvcnRjdXRfYWJvdXRfbG9uZyI+5YWz5LqO6ZqP6K6wIMK3IEdpdEh1Yjwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJhYm91dF9yb3ciPuWFs+S6jumaj+iusDwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJzZXR0aW5nc19ub3RlIj7mlLnliqjkvJrnq4vljbPkv53lrZjvvIzov5Tlm57ljaHniYfljbPlj6/nnIvliLDjgII8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2VjdGlvbl9jYXJkIj7ljaHniYfpopzoibI8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2VjdGlvbl9pbmsiPuaWh+Wtl+minOiJsjwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJzZWN0aW9uX3NwIj7lrZflj7c8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2VjdGlvbl9hYm91dCI+5YWz5LqOPC9zdHJpbmc+CjwvcmVzb3VyY2VzPgo=
