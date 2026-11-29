@@ -1,1 +1,71 @@
-cGFja2FnZSBjb20uc3Vpamkubm90ZTsKCmltcG9ydCBhbmRyb2lkLmFwcC5QZW5kaW5nSW50ZW50OwppbXBvcnQgYW5kcm9pZC5jb250ZW50LkludGVudDsKaW1wb3J0IGFuZHJvaWQub3MuQnVpbGQ7CmltcG9ydCBhbmRyb2lkLnNlcnZpY2UucXVpY2tzZXR0aW5ncy5UaWxlOwppbXBvcnQgYW5kcm9pZC5zZXJ2aWNlLnF1aWNrc2V0dGluZ3MuVGlsZVNlcnZpY2U7CgovKioKICog5o6n5Yi25Lit5b+D77yI5LiL5ouJ5b+r5o236K6+572u77yJ6YeM55qE44CM6ZqP6K6w44CN5YWl5Y+j44CCCiAqCiAqIOejgei0tOaYr+S4gOasoeaAp+WKqOS9nO+8jOS4jeaYr+W8gOWFs++8mueCueS4gOS4i+WwseaKiuWNoeeJh+WPq+WIsOahjOmdouS4iuadpeOAggogKiDmiYvliqjmt7vliqDot6/lvoTvvJrkuIvmi4npgJrnn6XmoI8g4oaSIOe8lui+keejgei0tCDihpIg5oqK44CM6ZqP6K6w44CN5ouW6L+b5bi455So5Yy644CCCiAqLwpwdWJsaWMgY2xhc3MgU3VpamlUaWxlU2VydmljZSBleHRlbmRzIFRpbGVTZXJ2aWNlIHsKCiAgICBAT3ZlcnJpZGUKICAgIHB1YmxpYyB2b2lkIG9uU3RhcnRMaXN0ZW5pbmcoKSB7CiAgICAgICAgc3VwZXIub25TdGFydExpc3RlbmluZygpOwogICAgICAgIC8vIOmDqOWIhiBST00g5Lya5rK/55So5LiK5LiA5qyh55qE54q25oCB77yM6L+Z6YeM5by65Yi25Zue5Yiw44CM5Y+v54K55Ye744CN55qE5bi45oCBCiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgVGlsZSB0ID0gZ2V0UXNUaWxlKCk7CiAgICAgICAgICAgIGlmICh0ICE9IG51bGwpIHsKICAgICAgICAgICAgICAgIHQuc2V0U3RhdGUoVGlsZS5TVEFURV9JTkFDVElWRSk7CiAgICAgICAgICAgICAgICB0LnVwZGF0ZVRpbGUoKTsKICAgICAgICAgICAgfQogICAgICAgIH0gY2F0Y2ggKFRocm93YWJsZSBpZ25vcmVkKSB7CiAgICAgICAgfQogICAgfQoKICAgIEBPdmVycmlkZQogICAgcHVibGljIHZvaWQgb25DbGljaygpIHsKICAgICAgICBzdXBlci5vbkNsaWNrKCk7CiAgICAgICAgLy8g6ZSB5bGP54q25oCB5LiL55u05o6l5ouJ6LW36YCP5piO56qX5Y+j5Lya6KKr57O757uf5oum5o6J77yM5YWI6K+355So5oi36Kej6ZSB5YaN5omT5byACiAgICAgICAgaWYgKGlzTG9ja2VkKCkpIHsKICAgICAgICAgICAgdHJ5IHsKICAgICAgICAgICAgICAgIHVubG9ja0FuZFJ1bihuZXcgUnVubmFibGUoKSB7CiAgICAgICAgICAgICAgICAgICAgQE92ZXJyaWRlCiAgICAgICAgICAgICAgICAgICAgcHVibGljIHZvaWQgcnVuKCkgewogICAgICAgICAgICAgICAgICAgICAgICBsYXVuY2goKTsKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9KTsKICAgICAgICAgICAgfSBjYXRjaCAoVGhyb3dhYmxlIHQpIHsKICAgICAgICAgICAgICAgIGxhdW5jaCgpOyAgICAgICAvLyDkuKrliKsgUk9NIOS4iuino+mUgea1geeoi+S4jeWPr+eUqO+8jOmAgOWMluaIkOebtOaOpeaLiei1twogICAgICAgICAgICB9CiAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgbGF1bmNoKCk7CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgdm9pZCBsYXVuY2goKSB7CiAgICAgICAgSW50ZW50IGkgPSBuZXcgSW50ZW50KHRoaXMsIE1haW5BY3Rpdml0eS5jbGFzcyk7CiAgICAgICAgaS5hZGRGbGFncyhJbnRlbnQuRkxBR19BQ1RJVklUWV9ORVdfVEFTSyB8IEludGVudC5GTEFHX0FDVElWSVRZX0NMRUFSX1RPUCk7CiAgICAgICAgdHJ5IHsKICAgICAgICAgICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSAzNCkgewogICAgICAgICAgICAgICAgLy8gQW5kcm9pZCAxNCDotbcgSW50ZW50IOeJiOacrOW3suW6n+W8g++8jOaUueeUqCBQZW5kaW5nSW50ZW50CiAgICAgICAgICAgICAgICBQZW5kaW5nSW50ZW50IHBpID0gUGVuZGluZ0ludGVudC5nZXRBY3Rpdml0eSh0aGlzLCAwLCBpLAogICAgICAgICAgICAgICAgICAgICAgICBQZW5kaW5nSW50ZW50LkZMQUdfVVBEQVRFX0NVUlJFTlQgfCBQZW5kaW5nSW50ZW50LkZMQUdfSU1NVVRBQkxFKTsKICAgICAgICAgICAgICAgIHN0YXJ0QWN0aXZpdHlBbmRDb2xsYXBzZShwaSk7CiAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICBzdGFydEFjdGl2aXR5QW5kQ29sbGFwc2UoaSk7CiAgICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIChUaHJvd2FibGUgdCkgewogICAgICAgICAgICAvLyDkuKrliKsgUk9NIOeahOejgei0tOadg+mZkOaUtuW+l+e0p++8mumAgOWMluaIkOaZrumAmuWQr+WKqO+8jOiHs+WwkeWIq+eCueS6huayoeWPjeW6lAogICAgICAgICAgICB0cnkgewogICAgICAgICAgICAgICAgc3RhcnRBY3Rpdml0eShpKTsKICAgICAgICAgICAgfSBjYXRjaCAoVGhyb3dhYmxlIGlnbm9yZWQpIHsKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQo=
+package com.suiji.note;
+
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Build;
+import android.service.quicksettings.Tile;
+import android.service.quicksettings.TileService;
+
+/**
+ * 控制中心（下拉快捷设置）里的「随记」入口。
+ *
+ * 磁贴是一次性动作，不是开关：点一下就把卡片叫到桌面上来。
+ * 手动添加路径：下拉通知栏 → 编辑磁贴 → 把「随记」拖进常用区。
+ */
+public class SuijiTileService extends TileService {
+
+    @Override
+    public void onStartListening() {
+        super.onStartListening();
+        // 部分 ROM 会沿用上一次的状态，这里强制回到「可点击」的常态
+        try {
+            Tile t = getQsTile();
+            if (t != null) {
+                t.setState(Tile.STATE_INACTIVE);
+                t.updateTile();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public void onClick() {
+        super.onClick();
+        // 锁屏状态下直接拉起透明窗口会被系统拦掉，先请用户解锁再打开
+        if (isLocked()) {
+            try {
+                unlockAndRun(new Runnable() {
+                    @Override
+                    public void run() {
+                        launch();
+                    }
+                });
+            } catch (Throwable t) {
+                launch();       // 个别 ROM 上解锁流程不可用，退化成直接拉起
+            }
+        } else {
+            launch();
+        }
+    }
+
+    private void launch() {
+        Intent i = new Intent(this, MainActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        try {
+            if (Build.VERSION.SDK_INT >= 34) {
+                // Android 14 起 Intent 版本已废弃，改用 PendingIntent
+                PendingIntent pi = PendingIntent.getActivity(this, 0, i,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                startActivityAndCollapse(pi);
+            } else {
+                startActivityAndCollapse(i);
+            }
+        } catch (Throwable t) {
+            // 个别 ROM 的磁贴权限收得紧：退化成普通启动，至少别点了没反应
+            try {
+                startActivity(i);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+}

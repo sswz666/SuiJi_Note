@@ -1,1 +1,29 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSDlv6vmjbforr7nva7no4HotLTlm77moIfvvJrljZXoibLmj4/ovrnvvIzns7vnu5/kvJrmjInkuLvpopjnnYDoibIgLS0+Cjx2ZWN0b3IgeG1sbnM6YW5kcm9pZD0iaHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lkIgogICAgYW5kcm9pZDp3aWR0aD0iMjRkcCIKICAgIGFuZHJvaWQ6aGVpZ2h0PSIyNGRwIgogICAgYW5kcm9pZDp2aWV3cG9ydFdpZHRoPSIyNCIKICAgIGFuZHJvaWQ6dmlld3BvcnRIZWlnaHQ9IjI0Ij4KCiAgICA8cGF0aAogICAgICAgIGFuZHJvaWQ6cGF0aERhdGE9Ik03LDQgTDE3LDQgQTMsMyAwIDAgMSAyMCw3IEwyMCwxNyBBMywzIDAgMCAxIDE3LDIwIEw3LDIwIEEzLDMgMCAwIDEgNCwxNyBMNCw3IEEzLDMgMCAwIDEgNyw0IFoiCiAgICAgICAgYW5kcm9pZDpmaWxsQ29sb3I9IiMwMDAwMDAwMCIKICAgICAgICBhbmRyb2lkOnN0cm9rZUNvbG9yPSIjRkZGRkZGRkYiCiAgICAgICAgYW5kcm9pZDpzdHJva2VXaWR0aD0iMS41IgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlTGluZUpvaW49InJvdW5kIiAvPgoKICAgIDxwYXRoCiAgICAgICAgYW5kcm9pZDpwYXRoRGF0YT0iTTcuNiw5LjIgTDE2LjQsOS4yIgogICAgICAgIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMDAwMDAwMDAiCiAgICAgICAgYW5kcm9pZDpzdHJva2VDb2xvcj0iI0ZGRkZGRkZGIgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlV2lkdGg9IjEuNSIKICAgICAgICBhbmRyb2lkOnN0cm9rZUxpbmVDYXA9InJvdW5kIiAvPgoKICAgIDxwYXRoCiAgICAgICAgYW5kcm9pZDpwYXRoRGF0YT0iTTcuNiwxMyBMMTMuNiwxMyIKICAgICAgICBhbmRyb2lkOmZpbGxDb2xvcj0iIzAwMDAwMDAwIgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlQ29sb3I9IiNGRkZGRkZGRiIKICAgICAgICBhbmRyb2lkOnN0cm9rZVdpZHRoPSIxLjUiCiAgICAgICAgYW5kcm9pZDpzdHJva2VMaW5lQ2FwPSJyb3VuZCIgLz4KPC92ZWN0b3I+Cg==
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快捷设置磁贴图标：单色描边，系统会按主题着色 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:pathData="M7,4 L17,4 A3,3 0 0 1 20,7 L20,17 A3,3 0 0 1 17,20 L7,20 A3,3 0 0 1 4,17 L4,7 A3,3 0 0 1 7,4 Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round" />
+
+    <path
+        android:pathData="M7.6,9.2 L16.4,9.2"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M7.6,13 L13.6,13"
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round" />
+</vector>

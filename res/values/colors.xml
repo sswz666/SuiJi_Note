@@ -1,1 +1,16 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDwhLS0g5Y+C6ICD55WM6Z2i6YWN6Imy77ya5L2O6aWx5ZKM6Z2b6JOdICsg57Gz55m95Y2h54mHIC0tPgogICAgPGNvbG9yIG5hbWU9ImNhcmQiPiNGREZDRkY8L2NvbG9yPgogICAgPGNvbG9yIG5hbWU9ImNhcmRfdGlsZSI+I0Y1RjVGQTwvY29sb3I+CiAgICA8Y29sb3IgbmFtZT0iYWNjZW50Ij4jNDc1OUI4PC9jb2xvcj4KICAgIDxjb2xvciBuYW1lPSJhY2NlbnRfc29mdCI+IzY2NzJCMzwvY29sb3I+CiAgICA8Y29sb3IgbmFtZT0iaW5rIj4jMUIxQjFGPC9jb2xvcj4KICAgIDxjb2xvciBuYW1lPSJpbmsyIj4jM0M0MDQ5PC9jb2xvcj4KICAgIDxjb2xvciBuYW1lPSJtdXRlZCI+IzZFNzA3OTwvY29sb3I+CiAgICA8Y29sb3IgbmFtZT0iZmFpbnQiPiNBOEFBQjU8L2NvbG9yPgogICAgPGNvbG9yIG5hbWU9ImhpbnQiPiNCOUJCQzQ8L2NvbG9yPgogICAgPGNvbG9yIG5hbWU9ImhhaXIiPiNFRkYwRjU8L2NvbG9yPgogICAgPGNvbG9yIG5hbWU9InNjcmltIj4jNTkwMDAwMDA8L2NvbG9yPgoKICAgIDwhLS0g6K6+572u6aG177ya5rWF54Gw5bqVICsg5YiG6ZqU57q/IC0tPgogICAgPGNvbG9yIG5hbWU9InNldHRpbmdzX2JnIj4jRjRGNEY3PC9jb2xvcj4KICAgIDxjb2xvciBuYW1lPSJzZXR0aW5nc19saW5lIj4jRTdFN0VFPC9jb2xvcj4KPC9yZXNvdXJjZXM+Cg==
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 参考界面配色：低饱和靛蓝 + 米白卡片 -->
+    <color name="card">#FDFCFF</color>
+    <color name="card_tile">#F5F5FA</color>
+    <color name="accent">#4759B8</color>
+    <color name="ink">#1B1B1F</color>
+    <color name="ink2">#3C4049</color>
+    <color name="muted">#6E7079</color>
+    <color name="faint">#A8AAB5</color>
+    <color name="hint">#B9BBC4</color>
+
+    <!-- 设置页：浅灰底 + 分隔线 -->
+    <color name="settings_bg">#F4F4F7</color>
+    <color name="settings_line">#E7E7EE</color>
+</resources>

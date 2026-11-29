@@ -1,1 +1,77 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCIKICAgIHBhY2thZ2U9ImNvbS5zdWlqaS5ub3RlIgogICAgYW5kcm9pZDp2ZXJzaW9uQ29kZT0iMzYiCiAgICBhbmRyb2lkOnZlcnNpb25OYW1lPSIzLjIwIj4KCiAgICA8dXNlcy1zZGsgYW5kcm9pZDptaW5TZGtWZXJzaW9uPSIyNiIgYW5kcm9pZDp0YXJnZXRTZGtWZXJzaW9uPSIzNCIgLz4KCiAgICA8dXNlcy1wZXJtaXNzaW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5wZXJtaXNzaW9uLlZJQlJBVEUiIC8+CgogICAgPGFwcGxpY2F0aW9uCiAgICAgICAgYW5kcm9pZDpuYW1lPSIuU3VpamlBcHAiCiAgICAgICAgYW5kcm9pZDphbGxvd0JhY2t1cD0idHJ1ZSIKICAgICAgICBhbmRyb2lkOmljb249IkBtaXBtYXAvaWNfbGF1bmNoZXIiCiAgICAgICAgYW5kcm9pZDpyb3VuZEljb249IkBtaXBtYXAvaWNfbGF1bmNoZXIiCiAgICAgICAgYW5kcm9pZDpsYWJlbD0iQHN0cmluZy9hcHBfbmFtZSIKICAgICAgICBhbmRyb2lkOnN1cHBvcnRzUnRsPSJ0cnVlIgogICAgICAgIGFuZHJvaWQ6aGFyZHdhcmVBY2NlbGVyYXRlZD0idHJ1ZSI+CgogICAgICAgIDwhLS0KICAgICAgICAgIOS4u+mimOe7p+aJv+ezu+e7nyBEaWFsb2fvvJoKICAgICAgICAgICAgwrcg5rWu5Yqo56qX5Y+jIC0+IOezu+e7n+S4jeS8mue7meWug+WIm+W7uiBTdGFydGluZ1dpbmRvd++8jOaJk+W8gOaXtuS4jee8qeS4jeaUvuWkpwogICAgICAgICAgICDCtyDog4zmma/kuI3osIPmmpcgLT4g5qGM6Z2i5aOB57q45LiO5Zu+5qCH6YO95riF5pmw5Y+v6KeBCiAgICAgICAgLS0+CiAgICAgICAgPGFjdGl2aXR5CiAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iLk1haW5BY3Rpdml0eSIKICAgICAgICAgICAgYW5kcm9pZDpleGNsdWRlRnJvbVJlY2VudHM9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6YXV0b1JlbW92ZUZyb21SZWNlbnRzPSJ0cnVlIgogICAgICAgICAgICBhbmRyb2lkOmV4cG9ydGVkPSJ0cnVlIgogICAgICAgICAgICBhbmRyb2lkOmxhdW5jaE1vZGU9InNpbmdsZVRhc2siCiAgICAgICAgICAgIGFuZHJvaWQ6Y29uZmlnQ2hhbmdlcz0ib3JpZW50YXRpb258c2NyZWVuU2l6ZXxzbWFsbGVzdFNjcmVlblNpemV8c2NyZWVuTGF5b3V0fGtleWJvYXJkSGlkZGVuIgogICAgICAgICAgICBhbmRyb2lkOndpbmRvd1NvZnRJbnB1dE1vZGU9ImFkanVzdFJlc2l6ZSIKICAgICAgICAgICAgYW5kcm9pZDp0aGVtZT0iQHN0eWxlL0FwcFRoZW1lIj4KICAgICAgICAgICAgPGludGVudC1maWx0ZXI+CiAgICAgICAgICAgICAgICA8YWN0aW9uIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuYWN0aW9uLk1BSU4iIC8+CiAgICAgICAgICAgICAgICA8Y2F0ZWdvcnkgYW5kcm9pZDpuYW1lPSJhbmRyb2lkLmludGVudC5jYXRlZ29yeS5MQVVOQ0hFUiIgLz4KICAgICAgICAgICAgPC9pbnRlbnQtZmlsdGVyPgoKICAgICAgICAgICAgPCEtLSDplb/mjInmoYzpnaLlm77moIfvvJrorr7nva4gLyDlhbPkuo4gLS0+CiAgICAgICAgICAgIDxtZXRhLWRhdGEKICAgICAgICAgICAgICAgIGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5hcHAuc2hvcnRjdXRzIgogICAgICAgICAgICAgICAgYW5kcm9pZDpyZXNvdXJjZT0iQHhtbC9zaG9ydGN1dHMiIC8+CiAgICAgICAgPC9hY3Rpdml0eT4KCiAgICAgICAgPCEtLQogICAgICAgICAg5Liq5oCn5YyW6K6+572u77ya5LuO5qGM6Z2i5b+r5o235pa55byP6L+b5YWl77yM5q2j5bi45LiN6YCP5piO6aG16Z2i44CCCgogICAgICAgICAg6L+Z6YeM5LiJ5Liq5bGe5oCn5piv5b+F6aG755qE77yM5bCR5LiA5Liq6YO95Lya5Ye644CM5YaN5byA5Y2h54mH5YWI6Zeq5LiA5Z2X57qv55m944CN77yaCiAgICAgICAgICAgIMK3IHRhc2tBZmZpbml0eT0iIiAgICAgICAtPiDmsLjov5zlj6botbfkuIDkuKogdGFza++8jOe7neS4jeWSjOS4u+eVjOmdouWFseagiOOAggogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICDkuLvnlYzpnaLmmK/pgI/mmI7nqpflj6PvvIzpnaDkuIvlsYLpgI/lh7rlo4HnurjvvJvkuIDml6borr7nva7pobUKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg5ZKM5a6D5ZCM5qCI77yM5Y2h54mH5ZCv5Yqo5pe25LiL5bGC5bCx5piv6K6+572u6aG16YKj5Z2X55m95bqV44CCCiAgICAgICAgICAgIMK3IGV4Y2x1ZGVGcm9tUmVjZW50cyAgICAtPiDorr7nva7pobXkuI3ov5vmnIDov5Hku7vliqHvvIzkuI3nlZnkuIvnmb3oibLlv6vnhafjgIIKICAgICAgICAgICAgwrcgbm9IaXN0b3J5ICAgICAgICAgICAgIC0+IOemu+W8gO+8iOi/lOWbniAvIOWbnuahjOmdoiAvIOWOu+a1j+iniOWZqO+8ieWNs+mUgOavge+8jAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICDkuI3nlZnku7vkvZXlkI7lj7DmrovnlZnnqpflj6PjgIIKICAgICAgICAgIOiuvue9rumhueaYr+WNs+aXtuWGmeebmOeahO+8jOmUgOavgeS4jeS4ouaVsOaNruOAggogICAgICAgIC0tPgogICAgICAgIDxhY3Rpdml0eQogICAgICAgICAgICBhbmRyb2lkOm5hbWU9Ii5TZXR0aW5nc0FjdGl2aXR5IgogICAgICAgICAgICBhbmRyb2lkOmNvbmZpZ0NoYW5nZXM9Im9yaWVudGF0aW9ufHNjcmVlblNpemV8c21hbGxlc3RTY3JlZW5TaXplfHNjcmVlbkxheW91dHxrZXlib2FyZEhpZGRlbiIKICAgICAgICAgICAgYW5kcm9pZDpleGNsdWRlRnJvbVJlY2VudHM9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6ZXhwb3J0ZWQ9InRydWUiCiAgICAgICAgICAgIGFuZHJvaWQ6bGFiZWw9IkBzdHJpbmcvc2V0dGluZ3NfdGl0bGUiCiAgICAgICAgICAgIGFuZHJvaWQ6bm9IaXN0b3J5PSJ0cnVlIgogICAgICAgICAgICBhbmRyb2lkOnRhc2tBZmZpbml0eT0iIgogICAgICAgICAgICBhbmRyb2lkOnRoZW1lPSJAc3R5bGUvU2V0dGluZ3NUaGVtZSIgLz4KCiAgICAgICAgPCEtLSDmjqfliLbkuK3lv4Pno4HotLTvvJrngrnkuIDkuIvnm7TmjqXlj6vlh7rljaHniYfvvIjpnIDnlKjmiLfoh6rooYzmt7vliqDliLDlv6vmjbforr7nva7vvIkgLS0+CiAgICAgICAgPHNlcnZpY2UKICAgICAgICAgICAgYW5kcm9pZDpuYW1lPSIuU3VpamlUaWxlU2VydmljZSIKICAgICAgICAgICAgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDppY29uPSJAZHJhd2FibGUvaWNfdGlsZSIKICAgICAgICAgICAgYW5kcm9pZDpsYWJlbD0iQHN0cmluZy90aWxlX2xhYmVsIgogICAgICAgICAgICBhbmRyb2lkOnBlcm1pc3Npb249ImFuZHJvaWQucGVybWlzc2lvbi5CSU5EX1FVSUNLX1NFVFRJTkdTX1RJTEUiPgogICAgICAgICAgICA8aW50ZW50LWZpbHRlcj4KICAgICAgICAgICAgICAgIDxhY3Rpb24gYW5kcm9pZDpuYW1lPSJhbmRyb2lkLnNlcnZpY2UucXVpY2tzZXR0aW5ncy5hY3Rpb24uUVNfVElMRSIgLz4KICAgICAgICAgICAgPC9pbnRlbnQtZmlsdGVyPgogICAgICAgIDwvc2VydmljZT4KICAgIDwvYXBwbGljYXRpb24+CjwvbWFuaWZlc3Q+Cg==
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.suiji.note"
+    android:versionCode="45"
+    android:versionName="4.6">
+
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:name=".SuijiApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:hardwareAccelerated="true">
+
+        <!--
+          主题继承系统 Dialog：
+            · 浮动窗口 -> 系统不会给它创建 StartingWindow，打开时不缩不放大
+            · 背景不调暗 -> 桌面壁纸与图标都清晰可见
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:excludeFromRecents="true"
+            android:autoRemoveFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- 长按桌面图标：设置 / 关于 -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!--
+          「设置」快捷方式的入口 —— 注意：这里不带任何界面。
+
+          它用 Theme.NoDisplay：不创建窗口、不进入任务栈，onCreate 里把主界面
+          叫到前台并带上 open_settings，然后立刻 finish。
+          设置面板本身是主界面里的一层 View（SettingsPanel）。
+
+          为什么必须是这个结构：只要设置是一个真正的 Activity（尤其独立 task），
+          它就会把主界面推到后台但保留存活，系统于是给主界面存一张任务快照；
+          主界面是透明窗口，快照里的透明区域在恢复时被填成白色 ——
+          表现就是「进过一次设置，之后每次打开卡片都先白一下」。
+        -->
+        <activity
+            android:name=".SettingsActivity"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:exported="true"
+            android:label="@string/settings_title"
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <!-- 控制中心磁贴：点一下直接叫出卡片（需用户自行添加到快捷设置） -->
+        <service
+            android:name=".SuijiTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

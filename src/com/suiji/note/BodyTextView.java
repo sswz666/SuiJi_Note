@@ -1,1 +1,96 @@
-cGFja2FnZSBjb20uc3Vpamkubm90ZTsKCmltcG9ydCBhbmRyb2lkLmNvbnRlbnQuQ29udGV4dDsKaW1wb3J0IGFuZHJvaWQudGV4dC5TZWxlY3Rpb247CmltcG9ydCBhbmRyb2lkLnRleHQuU3Bhbm5hYmxlOwppbXBvcnQgYW5kcm9pZC51dGlsLkF0dHJpYnV0ZVNldDsKaW1wb3J0IGFuZHJvaWQudmlldy5Nb3Rpb25FdmVudDsKaW1wb3J0IGFuZHJvaWQud2lkZ2V0LlRleHRWaWV3OwoKLyoqCiAqIOa1j+iniOaAgeato+aWh+OAggogKgogKiDkuKTkuKrlv4XpobvlpITnkIbnmoTns7vnu5/ooYzkuLrvvJoKICogMSkg5byA5ZCvIHRleHRJc1NlbGVjdGFibGUg5ZCO77yMVGV4dFZpZXcg5Zyo5oyJ5LiL5pe25LyaIHJlcXVlc3REaXNhbGxvd0ludGVyY2VwdFRvdWNoRXZlbnQodHJ1ZSnvvIwKICogICAg54i257qnIFNjcm9sbFZpZXcg5pS25LiN5Yiw5ruR5Yqo77yM6ZW/5paH5pys5bCx5peg5rOV5rua5Yqo44CC6L+Z6YeM5Zyo44CM6L+Y5rKh5pyJ6YCJ5Lit5LiA5q615paH5a2X44CN5pe2CiAqICAgIOaKiuaLpuaIquadg+S6pOi/mOe7meeItuWuueWZqO+8jOaZrumAmua7keWKqOeFp+W4uO+8m+S4gOaXpuecn+eahOmAieS4reS6huaWh+Wtl++8jOWwseS/neaMgeaLpuaIqu+8jOWFgeiuuOaLlumAieaLqeaJi+afhOOAggogKiAyKSDlj6/pgInkuK0gVGV4dFZpZXcg5Y+q6KaB5ou/5Yiw54Sm54K577yM5YaF6YOo5bCx5Y+v6IO95a2Y5Zyo5LiA5Liq44CM5oqY5Y+g5YWJ5qCH44CN77yIc3RhcnQgPT0gZW5k77yJ77yMCiAqICAgIOatpOaXtiBUZXh0Vmlldy5oYXNTZWxlY3Rpb24oKSDkuZ/ov5Tlm54gdHJ1ZeOAguiLpeaLv+Wug+W9k+OAjOeUqOaIt+ato+WcqOmAieWtl+OAjeeahOWIpOaWre+8jAogKiAgICDkvJrmiormiYDmnInmma7pgJrngrnlh7vpg73lvZPmiJDpgInlrZfmk43kvZzlkJ7mjonjgILmiYDku6Xov5nph4zlj6rorqTjgIznnJ/mraPpgInkuK3nmoTljLrpl7TjgI3vvIhzdGFydCAhPSBlbmTvvInjgIIKICovCnB1YmxpYyBjbGFzcyBCb2R5VGV4dFZpZXcgZXh0ZW5kcyBUZXh0VmlldyB7CgogICAgcHJpdmF0ZSBib29sZWFuIHJhbmdlU2VsZWN0ZWQ7ICAgLy8g5piv5ZCm55yf5q2j6YCJ5Lit5LqG5LiA5q615paH5a2X77yIc3RhcnQgIT0gZW5k77yJCgogICAgcHVibGljIEJvZHlUZXh0VmlldyhDb250ZXh0IGMpIHsKICAgICAgICBzdXBlcihjKTsKICAgICAgICBkaXNhYmxlRm9jdXNIaWdobGlnaHQoKTsKICAgIH0KCiAgICAvKiog5YWz6Zet57O757uf6buY6K6k54Sm54K56auY5Lqu77ya5Y+v6YCJ5Lit5pe25Lya5pW05Z2X5Y+Y54Gw77yM5LiU5bm25peg5a6e6ZmF5oSP5LmJ44CCICovCiAgICBwcml2YXRlIHZvaWQgZGlzYWJsZUZvY3VzSGlnaGxpZ2h0KCkgewogICAgICAgIHRyeSB7CiAgICAgICAgICAgIHNldERlZmF1bHRGb2N1c0hpZ2hsaWdodEVuYWJsZWQoZmFsc2UpOwogICAgICAgIH0gY2F0Y2ggKFRocm93YWJsZSBpZ25vcmVkKSB7CiAgICAgICAgfQogICAgfQoKICAgIHB1YmxpYyBCb2R5VGV4dFZpZXcoQ29udGV4dCBjLCBBdHRyaWJ1dGVTZXQgYXR0cnMpIHsKICAgICAgICBzdXBlcihjLCBhdHRycyk7CiAgICAgICAgZGlzYWJsZUZvY3VzSGlnaGxpZ2h0KCk7CiAgICB9CgogICAgcHVibGljIEJvZHlUZXh0VmlldyhDb250ZXh0IGMsIEF0dHJpYnV0ZVNldCBhdHRycywgaW50IGRlZlN0eWxlQXR0cikgewogICAgICAgIHN1cGVyKGMsIGF0dHJzLCBkZWZTdHlsZUF0dHIpOwogICAgICAgIGRpc2FibGVGb2N1c0hpZ2hsaWdodCgpOwogICAgfQoKICAgIEBPdmVycmlkZQogICAgcHJvdGVjdGVkIHZvaWQgb25TZWxlY3Rpb25DaGFuZ2VkKGludCBzZWxTdGFydCwgaW50IHNlbEVuZCkgewogICAgICAgIHN1cGVyLm9uU2VsZWN0aW9uQ2hhbmdlZChzZWxTdGFydCwgc2VsRW5kKTsKICAgICAgICAvLyDlj6rmnInpnZ7nqbrljLrpl7TmiY3nrpfjgIznlKjmiLfpgInkuK3kuobmloflrZfjgI3vvIzmipjlj6DlhYnmoIfkuI3nrpcKICAgICAgICByYW5nZVNlbGVjdGVkID0gc2VsU3RhcnQgPj0gMCAmJiBzZWxFbmQgPj0gMCAmJiBzZWxTdGFydCAhPSBzZWxFbmQ7CiAgICB9CgogICAgLyoqIOaYr+WQpuecn+ato+mAieS4reS6huS4gOauteaWh+Wtl+OAgiAqLwogICAgcHVibGljIGJvb2xlYW4gaGFzUmFuZ2VTZWxlY3Rpb24oKSB7CiAgICAgICAgaWYgKCFyYW5nZVNlbGVjdGVkKSByZXR1cm4gZmFsc2U7CiAgICAgICAgQ2hhclNlcXVlbmNlIHQgPSBnZXRUZXh0KCk7CiAgICAgICAgaWYgKCEodCBpbnN0YW5jZW9mIFNwYW5uYWJsZSkpIHJldHVybiBmYWxzZTsKICAgICAgICBpbnQgcyA9IFNlbGVjdGlvbi5nZXRTZWxlY3Rpb25TdGFydCh0KTsKICAgICAgICBpbnQgZSA9IFNlbGVjdGlvbi5nZXRTZWxlY3Rpb25FbmQodCk7CiAgICAgICAgcmV0dXJuIHMgPj0gMCAmJiBlID49IDAgJiYgcyAhPSBlOwogICAgfQoKICAgIC8qKiDmuIXmjonpgInljLrvvIjov57lkIzmipjlj6DlhYnmoIfvvInvvIzov5vlhaXnvJbovpHmiJbngrnnqbrnmb3lpITml7bosIPnlKjjgIIgKi8KICAgIHB1YmxpYyB2b2lkIGNsZWFyU2VsZWN0aW9uUXVpZXRseSgpIHsKICAgICAgICB0cnkgewogICAgICAgICAgICBDaGFyU2VxdWVuY2UgdCA9IGdldFRleHQoKTsKICAgICAgICAgICAgaWYgKHQgaW5zdGFuY2VvZiBTcGFubmFibGUpIHsKICAgICAgICAgICAgICAgIFNlbGVjdGlvbi5yZW1vdmVTZWxlY3Rpb24oKFNwYW5uYWJsZSkgdCk7CiAgICAgICAgICAgIH0KICAgICAgICB9IGNhdGNoIChUaHJvd2FibGUgaWdub3JlZCkgewogICAgICAgIH0KICAgICAgICByYW5nZVNlbGVjdGVkID0gZmFsc2U7CiAgICB9CgogICAgLyoqIOaMieacieaXoOato+aWh+WGs+WumuaYr+WQpuWPr+mAieS4re+8muepuueZveWNoeS4jemcgOimgemAieS4reiDveWKm++8jOS5n+S4jeivpeWHuueOsOWPr+mAieS4reeahOWNoOS9jeaWh+Wtl+OAgiAqLwogICAgcHVibGljIHZvaWQgc2V0U2VsZWN0YWJsZShib29sZWFuIHNlbGVjdGFibGUpIHsKICAgICAgICBpZiAoaXNUZXh0U2VsZWN0YWJsZSgpID09IHNlbGVjdGFibGUpIHJldHVybjsKICAgICAgICBpZiAoIXNlbGVjdGFibGUpIGNsZWFyU2VsZWN0aW9uUXVpZXRseSgpOwogICAgICAgIHRyeSB7CiAgICAgICAgICAgIHNldFRleHRJc1NlbGVjdGFibGUoc2VsZWN0YWJsZSk7CiAgICAgICAgfSBjYXRjaCAoVGhyb3dhYmxlIGlnbm9yZWQpIHsKICAgICAgICB9CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgYm9vbGVhbiBvblRvdWNoRXZlbnQoTW90aW9uRXZlbnQgZXZlbnQpIHsKICAgICAgICBpZiAoZXZlbnQuZ2V0QWN0aW9uTWFza2VkKCkgPT0gTW90aW9uRXZlbnQuQUNUSU9OX01PVkUgJiYgIWhhc1JhbmdlU2VsZWN0aW9uKCkpIHsKICAgICAgICAgICAgaWYgKGdldFBhcmVudCgpICE9IG51bGwpIHsKICAgICAgICAgICAgICAgIGdldFBhcmVudCgpLnJlcXVlc3REaXNhbGxvd0ludGVyY2VwdFRvdWNoRXZlbnQoZmFsc2UpOwogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIHJldHVybiBzdXBlci5vblRvdWNoRXZlbnQoZXZlbnQpOwogICAgfQp9Cg==
+package com.suiji.note;
+
+import android.content.Context;
+import android.text.Selection;
+import android.text.Spannable;
+import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.widget.TextView;
+
+/**
+ * 浏览态正文。
+ *
+ * 两个必须处理的系统行为：
+ * 1) 开启 textIsSelectable 后，TextView 在按下时会 requestDisallowInterceptTouchEvent(true)，
+ *    父级 ScrollView 收不到滑动，长文本就无法滚动。这里在「还没有选中一段文字」时
+ *    把拦截权交还给父容器，普通滑动照常；一旦真的选中了文字，就保持拦截，允许拖选择手柄。
+ * 2) 可选中 TextView 只要拿到焦点，内部就可能存在一个「折叠光标」（start == end），
+ *    此时 TextView.hasSelection() 也返回 true。若拿它当「用户正在选字」的判断，
+ *    会把所有普通点击都当成选字操作吞掉。所以这里只认「真正选中的区间」（start != end）。
+ */
+public class BodyTextView extends TextView {
+
+    private boolean rangeSelected;   // 是否真正选中了一段文字（start != end）
+
+    public BodyTextView(Context c) {
+        super(c);
+        disableFocusHighlight();
+    }
+
+    /** 关闭系统默认焦点高亮：可选中时会整块变灰，且并无实际意义。 */
+    private void disableFocusHighlight() {
+        try {
+            setDefaultFocusHighlightEnabled(false);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public BodyTextView(Context c, AttributeSet attrs) {
+        super(c, attrs);
+        disableFocusHighlight();
+    }
+
+    public BodyTextView(Context c, AttributeSet attrs, int defStyleAttr) {
+        super(c, attrs, defStyleAttr);
+        disableFocusHighlight();
+    }
+
+    @Override
+    protected void onSelectionChanged(int selStart, int selEnd) {
+        super.onSelectionChanged(selStart, selEnd);
+        // 只有非空区间才算「用户选中了文字」，折叠光标不算
+        rangeSelected = selStart >= 0 && selEnd >= 0 && selStart != selEnd;
+    }
+
+    /** 是否真正选中了一段文字。 */
+    public boolean hasRangeSelection() {
+        if (!rangeSelected) return false;
+        CharSequence t = getText();
+        if (!(t instanceof Spannable)) return false;
+        int s = Selection.getSelectionStart(t);
+        int e = Selection.getSelectionEnd(t);
+        return s >= 0 && e >= 0 && s != e;
+    }
+
+    /** 清掉选区（连同折叠光标），进入编辑或点空白处时调用。 */
+    public void clearSelectionQuietly() {
+        try {
+            CharSequence t = getText();
+            if (t instanceof Spannable) {
+                Selection.removeSelection((Spannable) t);
+            }
+        } catch (Throwable ignored) {
+        }
+        rangeSelected = false;
+    }
+
+    /** 按有无正文决定是否可选中：空白卡不需要选中能力，也不该出现可选中的占位文字。 */
+    public void setSelectable(boolean selectable) {
+        if (isTextSelectable() == selectable) return;
+        if (!selectable) clearSelectionQuietly();
+        try {
+            setTextIsSelectable(selectable);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        if (event.getActionMasked() == MotionEvent.ACTION_MOVE && !hasRangeSelection()) {
+            if (getParent() != null) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+            }
+        }
+        return super.onTouchEvent(event);
+    }
+}

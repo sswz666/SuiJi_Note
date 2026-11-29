@@ -1,1 +1,100 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KCiAgICA8IS0tCiAgICAgIOWFs+mUru+8muebtOaOpeeUqOezu+e7n+iHquW4pueahOOAjOWvueivneahhuOAjeS4u+mimO+8jOiAjOS4jeaYr+iHquW3seaLvOS4gOS4qumAj+aYjuWFqOWxj+eql+WPo+OAggogICAgICBUaGVtZS5EZXZpY2VEZWZhdWx0LkxpZ2h0LkRpYWxvZyDoh6rluKbvvJoKICAgICAgICB3aW5kb3dJc0Zsb2F0aW5nICAgPSB0cnVlICAgICAgICAgICAgLT4g5rWu5Yqo56qX5Y+j77yM5LiN5Lya6LWw44CM5YWo5bGPIEFjdGl2aXR544CN55qE5ZCv5Yqo57yp5pS+5Yqo55S7CiAgICAgICAgd2luZG93RWxldmF0aW9uICAgID0gMTZkcCAgICAgICAgICAgIC0+IOecn+WunumYtOW9se+8iOS4jeaYr+eUu+S4iuWOu+eahO+8iQogICAgICAgIHdpbmRvd0FuaW1hdGlvblN0eWxlID0g5by556qX5reh5YWl5LiK5rWuICAgLT4g5omT5byA5pe26IOM5pmv5a6M5YWo5LiN5pS257ypCiAgICAgICAgd2luZG93QmFja2dyb3VuZCAgID0g5ZyG6KeS5Y2h54mH5bqVCiAgICAgIOi/memHjOaKiiB3aW5kb3dCYWNrZ3JvdW5kIOaNouaIkOmAj+aYju+8jOWchuinkuWNoeeJh+eUseaIkeS7rOiHquW3seeahCBWaWV3IOeUu++8jOWwuuWvuOS5n+iHquW3seaOp+WItuOAggoKICAgICAgPT09PSDlhbPkuo7lkK/liqjpl6rlsY/vvIjooYDms6rmlZnorq3vvIzliKvlho3liqjov5nlh6DooYzvvIk9PT09CiAgICAgIDMuMTMg55So55qE5bCx5piv5LiL6Z2i6L+Z5Lu96YWN572u77yM5a6e5py65Ya35ZCv5Yqo5a6M5YWo5LiN6Zeq77yM5Y6f5Zug5piv77yaCiAgICAgICAgd2luZG93SXNGbG9hdGluZyA9IHRydWUgLT4g57O757uf6K6k5Li66L+Z5piv44CM5a+56K+d5qGG56qX5Y+j44CN77yM5qC55pys5LiN5Yib5bu65ZCv5Yqo6aKE6KeI56qX5Y+jIC8KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBTcGxhc2hTY3JlZW7vvIzkuI3pnIDopoHku7vkvZXpop3lpJblvIDlhbPljrvlhbPlroPjgIIKICAgICAgMy4xNiDmm77nu4/kuLrkuobkv67jgIzpl6rpu5HjgI3liqDov4cgd2luZG93SXNUcmFuc2x1Y2VudCAvIHdpbmRvd0Rpc2FibGVQcmV2aWV377yMCiAgICAgIOW5tuWcqCB2YWx1ZXMtdjMxIOmHjOaKiiB3aW5kb3dTcGxhc2hTY3JlZW5CYWNrZ3JvdW5kIOiuvuaIkCB0cmFuc3BhcmVudCDigJTigJQKICAgICAg57uT5p6cIHdpbmRvd0lzVHJhbnNsdWNlbnQg5oGw5aW95oqK57O757uf5o6o5Zue44CM57uZ5a6D5bu65ZCv5Yqo6aG144CN55qE5YiG5pSv77yMCiAgICAgIOiAjOmAj+aYjueahCBTcGxhc2hTY3JlZW4g5bqV6KKr5ZCI5oiQ5oiQ57qv55m977yM5LqO5piv5LuOIDMuMTYg6LW35LiA55u06Zeq55m944CCCiAgICAgIOe7k+iuuu+8mndpbmRvd0lzRmxvYXRpbmcgKyB3aW5kb3dCYWNrZ3JvdW5kPXRyYW5zcGFyZW50IOacrOi6q+WwseW3sue7j+aYr+acgOW5suWHgOeahOeKtuaAge+8jAogICAgICDkuIDkuKrlpJrkvZnnmoTns7vnu5/nuqflsZ7mgKfpg73kuI3opoHliqDjgIJ2YWx1ZXMtdjMxL3N0eWxlcy54bWwg5bey5Yig6Zmk44CCCiAgICAtLT4KICAgIDxzdHlsZSBuYW1lPSJBcHBUaGVtZSIgcGFyZW50PSJAYW5kcm9pZDpzdHlsZS9UaGVtZS5EZXZpY2VEZWZhdWx0LkxpZ2h0LkRpYWxvZyI+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dCYWNrZ3JvdW5kIj5AYW5kcm9pZDpjb2xvci90cmFuc3BhcmVudDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndpbmRvd0lzRmxvYXRpbmciPnRydWU8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dOb1RpdGxlIj50cnVlPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2luZG93RnJhbWUiPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2luZG93Q29udGVudE92ZXJsYXkiPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6YmFja2dyb3VuZERpbUVuYWJsZWQiPmZhbHNlPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6YmFja2dyb3VuZERpbUFtb3VudCI+MC4wPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2luZG93Q2xvc2VPblRvdWNoT3V0c2lkZSI+ZmFsc2U8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dBbmltYXRpb25TdHlsZSI+QHN0eWxlL0NhcmRXaW5kb3dBbmltYXRpb248L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDpjb2xvckFjY2VudCI+QGNvbG9yL2FjY2VudDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndpbmRvd1NvZnRJbnB1dE1vZGUiPmFkanVzdFJlc2l6ZTwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndpbmRvd01pbldpZHRoTWFqb3IiPjEwMCU8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dNaW5XaWR0aE1pbm9yIj4xMDAlPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6dGV4dENvbG9ySGlnaGxpZ2h0Ij4jMzM0NzU5Qjg8L2l0ZW0+CiAgICA8L3N0eWxlPgoKICAgIDwhLS0KICAgICAg5Y+q5L+d55WZ5Y2h54mH6Ieq5bex55qE5reh5YWl5LiK5rWu77yId2luZG93IOe6p+WKqOeUu++8ie+8jAogICAgICDns7vnu5/nuqfnmoQgYWN0aXZpdHkgLyB0YXNrIC8gd2FsbHBhcGVyIOi9rOWcuuWFqOmDqOe9ruepuu+8mgogICAgICDlhrflkK/liqjml7bkuI3lho3mkq3jgIzlm77moIflsZXlvIDmiJDnqpflj6PjgI3nmoTnvKnmlL7vvIzljaHniYfnm7TmjqXlsLHlnKjljp/kvY3jgIIKICAgICAg5LmL5YmN5Y+q5a6a5LmJ5LqGIHdpbmRvdyDnuqfliqjnlLvvvIxhY3Rpdml0eS90YXNrIOi9rOWcuui1sOezu+e7n+m7mOiupO+8jOWGt+WQr+WKqOWwseaYr+S4gOasoee8qeaUvuOAggogICAgLS0+CiAgICA8c3R5bGUgbmFtZT0iQ2FyZFdpbmRvd0FuaW1hdGlvbiIgcGFyZW50PSJAYW5kcm9pZDpzdHlsZS9BbmltYXRpb24uQWN0aXZpdHkiPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6YWN0aXZpdHlPcGVuRW50ZXJBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6YWN0aXZpdHlPcGVuRXhpdEFuaW1hdGlvbiI+QG51bGw8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDphY3Rpdml0eUNsb3NlRW50ZXJBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6YWN0aXZpdHlDbG9zZUV4aXRBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6dGFza09wZW5FbnRlckFuaW1hdGlvbiI+QG51bGw8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp0YXNrT3BlbkV4aXRBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6dGFza0Nsb3NlRW50ZXJBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6dGFza0Nsb3NlRXhpdEFuaW1hdGlvbiI+QG51bGw8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp0YXNrVG9Gcm9udEVudGVyQW5pbWF0aW9uIj5AbnVsbDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOnRhc2tUb0Zyb250RXhpdEFuaW1hdGlvbiI+QG51bGw8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp0YXNrVG9CYWNrRW50ZXJBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6dGFza1RvQmFja0V4aXRBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2FsbHBhcGVyT3BlbkVudGVyQW5pbWF0aW9uIj5AbnVsbDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndhbGxwYXBlck9wZW5FeGl0QW5pbWF0aW9uIj5AbnVsbDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndhbGxwYXBlckNsb3NlRW50ZXJBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2FsbHBhcGVyQ2xvc2VFeGl0QW5pbWF0aW9uIj5AbnVsbDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndhbGxwYXBlckludHJhT3BlbkVudGVyQW5pbWF0aW9uIj5AbnVsbDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndhbGxwYXBlckludHJhT3BlbkV4aXRBbmltYXRpb24iPkBudWxsPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2FsbHBhcGVySW50cmFDbG9zZUVudGVyQW5pbWF0aW9uIj5AbnVsbDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndhbGxwYXBlckludHJhQ2xvc2VFeGl0QW5pbWF0aW9uIj5AbnVsbDwvaXRlbT4KICAgICAgICA8IS0tCiAgICAgICAgICDov5nkuKTooYzmmK/jgIznqpflj6Plh7rnjrDpgqPkuIDluKfjgI3nmoTllK/kuIDliqjnlLvvvIznu53lr7nkuI3og73lhpnmiJAgQG51bGzjgIIKICAgICAgICAgIDMuMTgg5Li65LqG5pS55oiQ44CM5qC55biD5bGA5reh5YWl44CN5oqK5a6D5Lus572u56m677yM57uT5p6cIDMuMTkg5LiA55u06Zeq55m977yaCiAgICAgICAgICAgIOeql+WPo+ayoeaciei/m+WFpeWKqOeUuyArIOeql+WPo+WxnuaApyBhbHBoYT0wICAtPiAgV2luZG93TWFuYWdlciDorqTkuLrnqpflj6MKICAgICAgICAgICAg44CM6L+Y5rKh55S75aW9IC8g5LiN5Y+v6KeB44CN77yM5LqO5piv57O757uf6YKj5bGC5ZCv5Yqo5Y2g5L2N55S76Z2i5LiA55u05oyC552A5LiN5pKk77ybCiAgICAgICAgICAgIOetieaIkeS7rCAxOTBtcyDlkI7miornqpflj6MgYWxwaGEg5ouJ6LW35p2l77yM5Y2g5L2N55S76Z2i5omN5pKk77yMCiAgICAgICAgICAgIOS4remXtOmCo+auteaXtumXtOWwseaYr+aVtOWxj+e6r+eZveOAggogICAgICAgICAg5pyJIGNhcmRfaW4g5pe277yM57O757uf55yL5Yiw56qX5Y+j5q2j5Zyo5pKt6L+b5YWl5Yqo55S777yM5Lya56uL5Yi75pKk5o6J5Y2g5L2N55S76Z2i77yMCiAgICAgICAgICDogIznqpflj6PmnKzouqsgYWxwaGEg5LuOIDAg6LW377yM5omA5Lul6L+H5rih5piv44CM5qGM6Z2iIC0+IOWNoeeJh+a3oeWFpeS4iua1ruOAje+8jOayoeacieeZveOAggogICAgICAgIC0tPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2luZG93RW50ZXJBbmltYXRpb24iPkBhbmltL2NhcmRfaW48L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dFeGl0QW5pbWF0aW9uIj5AYW5pbS9jYXJkX291dDwvaXRlbT4KICAgIDwvc3R5bGU+CgogICAgPHN0eWxlIG5hbWU9IkNhcmRUaXRsZSI+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp0ZXh0U2l6ZSI+MTIuNXNwPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6dGV4dENvbG9yIj5AY29sb3IvbXV0ZWQ8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDpsZXR0ZXJTcGFjaW5nIj4wLjA0PC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6aW5jbHVkZUZvbnRQYWRkaW5nIj5mYWxzZTwvaXRlbT4KICAgIDwvc3R5bGU+CgogICAgPHN0eWxlIG5hbWU9IkNhcmRJbmRleCI+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp0ZXh0U2l6ZSI+MTJzcDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOnRleHRDb2xvciI+QGNvbG9yL2ZhaW50PC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6bGV0dGVyU3BhY2luZyI+MC4xODwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOmluY2x1ZGVGb250UGFkZGluZyI+ZmFsc2U8L2l0ZW0+CiAgICA8L3N0eWxlPgoKICAgIDxzdHlsZSBuYW1lPSJDYXJkQm9keSI+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp0ZXh0U2l6ZSI+MTdzcDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOnRleHRDb2xvciI+QGNvbG9yL2luazwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOmxpbmVTcGFjaW5nTXVsdGlwbGllciI+MS40MjwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOmluY2x1ZGVGb250UGFkZGluZyI+ZmFsc2U8L2l0ZW0+CiAgICAgICAgPCEtLSDpu5jorqTkuI3lhYHorrjpgInkuK3vvJrnqbrnmb3ljaHmsqHmnInlj6/lpI3liLblhoXlrrnvvIznlLHku6PnoIHlnKjmnInmraPmlofml7blvIDlkK8gLS0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp0ZXh0SXNTZWxlY3RhYmxlIj5mYWxzZTwvaXRlbT4KICAgIDwvc3R5bGU+CgogICAgPHN0eWxlIG5hbWU9IkNhcmRGb290Ij4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOnRleHRTaXplIj4xMXNwPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6dGV4dENvbG9yIj5AY29sb3IvaGludDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOmxldHRlclNwYWNpbmciPjAuMDM8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDppbmNsdWRlRm9udFBhZGRpbmciPmZhbHNlPC9pdGVtPgogICAgPC9zdHlsZT4KCiAgICA8IS0tCiAgICAgIOiuvue9rumhte+8muato+W4uOeahOS4jemAj+aYjumhtemdou+8jOS4jeeUqOmAj+aYjuW8ueeql+S4u+mimOOAggogICAgICB0YXJnZXRTZGsgMzQg5LiL57O757uf5LiN5Lya5by65Yi2IGVkZ2UtdG8tZWRnZe+8jOWGheWuueiHqueEtuiQveWcqOeKtuaAgeagj+S4i+aWue+8jAogICAgICDnirbmgIHmoI8gLyDlr7zoiKrmoI/liLfmiJDpobXpnaLlupXoibLvvIzop4bop4nkuIrmmK/kuIDmlbTlnZfpnaLmnb/jgIIKCiAgICAgIOWKqOeUu+W/hemhu+aYvuW8j+aMh+WQkSBDYXJkV2luZG93QW5pbWF0aW9u77yI6YeM6Z2i5YWo5pivIEBudWxs77yJ77yMCiAgICAgIOS4jeiDveWGmSB3aW5kb3dBbmltYXRpb25TdHlsZT1AbnVsbCDigJTigJQgQG51bGwg55qE6K+t5LmJ5piv44CM5rKh5pyJ6Ieq5a6a5LmJ5Yqo55S75qC35byP44CN77yMCiAgICAgIOezu+e7n+S8muWbnuiQveWIsOS4u+mimOm7mOiupOeahCBBY3Rpdml0eSDovazlnLrvvIjnmb3lupXnvKnmlL7mt6Hlh7rvvInjgILorr7nva7pobXmmK/kuIDmlbTlnZfnmb3oibLvvIwKICAgICAg6YKj5q616buY6K6k6L2s5Zy65bCx5Lya5Zyo5bGP5bmV5LiK55Sp5Ye65LiA5Z2X55m977yM5q2j5aW96JC95Zyo44CM6L+U5Zue5ZCO5omT5byA5Y2h54mH44CN55qE6YKj5LiA5Yi744CCCiAgICAtLT4KICAgIDxzdHlsZSBuYW1lPSJTZXR0aW5nc1RoZW1lIiBwYXJlbnQ9IkBhbmRyb2lkOnN0eWxlL1RoZW1lLkRldmljZURlZmF1bHQuTGlnaHQuTm9BY3Rpb25CYXIiPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2luZG93QmFja2dyb3VuZCI+QGNvbG9yL3NldHRpbmdzX2JnPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6c3RhdHVzQmFyQ29sb3IiPkBjb2xvci9zZXR0aW5nc19iZzwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOm5hdmlnYXRpb25CYXJDb2xvciI+QGNvbG9yL3NldHRpbmdzX2JnPC9pdGVtPgogICAgICAgIDxpdGVtIG5hbWU9ImFuZHJvaWQ6d2luZG93TGlnaHRTdGF0dXNCYXIiPnRydWU8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dMaWdodE5hdmlnYXRpb25CYXIiPnRydWU8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDpjb2xvckFjY2VudCI+QGNvbG9yL2FjY2VudDwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOndpbmRvd0FuaW1hdGlvblN0eWxlIj5Ac3R5bGUvQ2FyZFdpbmRvd0FuaW1hdGlvbjwvaXRlbT4KICAgIDwvc3R5bGU+CgogICAgPCEtLSDmlYXpmpzlhZzlupXpobXvvJrkuI3pgI/mmI7vvIzkv53or4Hku7vkvZXmg4XlhrXkuIvpg73og73nnIvliLDlhoXlrrkgLS0+CiAgICA8c3R5bGUgbmFtZT0iRXJyb3JUaGVtZSIgcGFyZW50PSJAYW5kcm9pZDpzdHlsZS9UaGVtZS5NYXRlcmlhbC5MaWdodC5Ob0FjdGlvbkJhciI+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dCYWNrZ3JvdW5kIj4jRkZGRkZGRkY8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDpjb2xvckJhY2tncm91bmQiPiNGRkZGRkZGRjwvaXRlbT4KICAgICAgICA8aXRlbSBuYW1lPSJhbmRyb2lkOnN0YXR1c0JhckNvbG9yIj4jRkZGRkZGRkY8L2l0ZW0+CiAgICAgICAgPGl0ZW0gbmFtZT0iYW5kcm9pZDp3aW5kb3dMaWdodFN0YXR1c0JhciI+dHJ1ZTwvaXRlbT4KICAgIDwvc3R5bGU+Cgo8L3Jlc291cmNlcz4K
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      窗口直接继承系统 Dialog 主题：浮动窗口不走全屏 Activity 的启动缩放，背景不调暗，
+      桌面壁纸与其他图标都看得见。windowBackground 置透明，圆角卡片由 NoteCardView 自绘。
+
+      ⚠ 启动闪屏，改之前先读：
+        windowIsFloating / windowIsTranslucent / windowDisablePreview 三者缺一，
+        冷启动时系统就会给这个窗口画启动画面（实测第一帧是一块异常色块）。
+        另：把 windowSplashScreenBackground 设成 transparent 会让透明 splash
+        被合成成纯白，这正是 3.16 之后一直白屏的原因。兜底见 values-v31。
+    -->
+    <style name="AppThemeBase" parent="@android:style/Theme.DeviceDefault.Light.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:backgroundDimAmount">0.0</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="android:windowAnimationStyle">@style/CardWindowAnimation</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+        <item name="android:textColorHighlight">#334759B8</item>
+    </style>
+
+    <!-- 实际主题：v31 再补 SplashScreen 兜底色，低版本空壳继承即可。 -->
+    <style name="AppTheme" parent="@style/AppThemeBase" />
+
+    <!--
+      只保留卡片自己的淡入上浮；activity / task / wallpaper 转场全部置空，
+      否则冷启动会播一次「图标展开成窗口」的缩放。
+    -->
+    <style name="CardWindowAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+        <item name="android:taskOpenEnterAnimation">@null</item>
+        <item name="android:taskOpenExitAnimation">@null</item>
+        <item name="android:taskCloseEnterAnimation">@null</item>
+        <item name="android:taskCloseExitAnimation">@null</item>
+        <item name="android:taskToFrontEnterAnimation">@null</item>
+        <item name="android:taskToFrontExitAnimation">@null</item>
+        <item name="android:taskToBackEnterAnimation">@null</item>
+        <item name="android:taskToBackExitAnimation">@null</item>
+        <item name="android:wallpaperOpenEnterAnimation">@null</item>
+        <item name="android:wallpaperOpenExitAnimation">@null</item>
+        <item name="android:wallpaperCloseEnterAnimation">@null</item>
+        <item name="android:wallpaperCloseExitAnimation">@null</item>
+        <item name="android:wallpaperIntraOpenEnterAnimation">@null</item>
+        <item name="android:wallpaperIntraOpenExitAnimation">@null</item>
+        <item name="android:wallpaperIntraCloseEnterAnimation">@null</item>
+        <item name="android:wallpaperIntraCloseExitAnimation">@null</item>
+        <!--
+          ⚠ 这两行是「窗口出现那一帧」唯一的动画，不能写成 @null：
+          窗口没有进入动画、属性又是 alpha=0 时，WindowManager 认为窗口还没画好，
+          系统那层启动占位画面会一直挂着，直到我们淡入才撤 —— 中间就是整屏纯白。
+        -->
+        <item name="android:windowEnterAnimation">@anim/card_in</item>
+        <item name="android:windowExitAnimation">@anim/card_out</item>
+    </style>
+
+    <style name="CardTitle">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="CardIndex">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/faint</item>
+        <item name="android:letterSpacing">0.18</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="CardBody">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:lineSpacingMultiplier">1.42</item>
+        <item name="android:includeFontPadding">false</item>
+        <!-- 默认不允许选中：空白卡没有可复制内容，由代码在有正文时开启 -->
+        <item name="android:textIsSelectable">false</item>
+    </style>
+
+    <style name="CardFoot">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/hint</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+</resources>

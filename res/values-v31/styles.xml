@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Android 12 起系统会画 SplashScreen。上面三个窗口属性已经把它关掉，
+      但个别 ROM 可能无视开关仍然画，此时背景会回落到 windowBackground（透明）
+      并被合成成刺眼的纯白。这里钉成卡片米白：就算意外出现，闪的也是卡片色。
+
+      ⚠ 不要改成 transparent —— 透明 splash 会被渲染成纯白。
+    -->
+    <style name="AppTheme" parent="@style/AppThemeBase">
+        <item name="android:windowSplashScreenBackground">@color/card</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+
+</resources>

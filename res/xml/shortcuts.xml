@@ -1,1 +1,31 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLQogIOahjOmdoumVv+aMieWbvuagh+eahOW/q+aNt+aWueW8j++8iEFuZHJvaWQgNy4xKyDpnZnmgIHlv6vmjbfmlrnlvI/vvInjgIIKICDjgIzlhbPkuo7jgI3nm7TmjqXmmK/kuIDkuKogVklFVyBpbnRlbnTvvIzmsqHmnIkgdGFyZ2V0Q2xhc3PvvJoKICDns7vnu5/kvJrmiorlroPkuqTnu5nmtY/op4jlmajmiZPlvIDvvIzkuI3kvJrlhYjlvLnkuIDkuKrnqbrnmb0gQWN0aXZpdHnjgIIKLS0+CjxzaG9ydGN1dHMgeG1sbnM6YW5kcm9pZD0iaHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lkIj4KCiAgICA8c2hvcnRjdXQKICAgICAgICBhbmRyb2lkOmVuYWJsZWQ9InRydWUiCiAgICAgICAgYW5kcm9pZDppY29uPSJAZHJhd2FibGUvaWNfc2hvcnRjdXRfc2V0dGluZ3MiCiAgICAgICAgYW5kcm9pZDpzaG9ydGN1dElkPSJzZXR0aW5ncyIKICAgICAgICBhbmRyb2lkOnNob3J0Y3V0TG9uZ0xhYmVsPSJAc3RyaW5nL3Nob3J0Y3V0X3NldHRpbmdzX2xvbmciCiAgICAgICAgYW5kcm9pZDpzaG9ydGN1dFNob3J0TGFiZWw9IkBzdHJpbmcvc2hvcnRjdXRfc2V0dGluZ3MiPgogICAgICAgIDxpbnRlbnQKICAgICAgICAgICAgYW5kcm9pZDphY3Rpb249ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5WSUVXIgogICAgICAgICAgICBhbmRyb2lkOnRhcmdldENsYXNzPSJjb20uc3Vpamkubm90ZS5TZXR0aW5nc0FjdGl2aXR5IgogICAgICAgICAgICBhbmRyb2lkOnRhcmdldFBhY2thZ2U9ImNvbS5zdWlqaS5ub3RlIiAvPgogICAgPC9zaG9ydGN1dD4KCiAgICA8c2hvcnRjdXQKICAgICAgICBhbmRyb2lkOmVuYWJsZWQ9InRydWUiCiAgICAgICAgYW5kcm9pZDppY29uPSJAZHJhd2FibGUvaWNfc2hvcnRjdXRfYWJvdXQiCiAgICAgICAgYW5kcm9pZDpzaG9ydGN1dElkPSJhYm91dCIKICAgICAgICBhbmRyb2lkOnNob3J0Y3V0TG9uZ0xhYmVsPSJAc3RyaW5nL3Nob3J0Y3V0X2Fib3V0X2xvbmciCiAgICAgICAgYW5kcm9pZDpzaG9ydGN1dFNob3J0TGFiZWw9IkBzdHJpbmcvc2hvcnRjdXRfYWJvdXQiPgogICAgICAgIDxpbnRlbnQKICAgICAgICAgICAgYW5kcm9pZDphY3Rpb249ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5WSUVXIgogICAgICAgICAgICBhbmRyb2lkOmRhdGE9Imh0dHBzOi8vZ2l0aHViLmNvbS9zc3d6NjY2L1N1aUppX05vdGUvcmVsZWFzZXMvbGF0ZXN0IiAvPgogICAgPC9zaG9ydGN1dD4KPC9zaG9ydGN1dHM+Cg==
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  桌面长按图标的快捷方式（Android 7.1+ 静态快捷方式）。
+  「关于」直接是一个 VIEW intent，没有 targetClass：
+  系统会把它交给浏览器打开，不会先弹一个空白 Activity。
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutId="settings"
+        android:shortcutLongLabel="@string/shortcut_settings_long"
+        android:shortcutShortLabel="@string/shortcut_settings">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.suiji.note.SettingsActivity"
+            android:targetPackage="com.suiji.note" />
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_about"
+        android:shortcutId="about"
+        android:shortcutLongLabel="@string/shortcut_about_long"
+        android:shortcutShortLabel="@string/shortcut_about">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://github.com/sswz666/SuiJi_Note/releases/latest" />
+    </shortcut>
+</shortcuts>

@@ -1,1 +1,105 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1lcmdlIHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CgogICAgPCEtLSDpobbpg6jvvJrlt6bkvqfml7bpl7Qv5qCH6aKY77yM5Y+z5L6n57yW5Y+3IC0tPgogICAgPExpbmVhckxheW91dAogICAgICAgIGFuZHJvaWQ6aWQ9IkAraWQvaGVhZGVyIgogICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJ3cmFwX2NvbnRlbnQiCiAgICAgICAgYW5kcm9pZDpvcmllbnRhdGlvbj0iaG9yaXpvbnRhbCIKICAgICAgICBhbmRyb2lkOmdyYXZpdHk9ImNlbnRlcl92ZXJ0aWNhbCI+CgogICAgICAgIDxUZXh0VmlldwogICAgICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL2xhYmVsIgogICAgICAgICAgICBzdHlsZT0iQHN0eWxlL0NhcmRUaXRsZSIKICAgICAgICAgICAgYW5kcm9pZDpsYXlvdXRfd2lkdGg9IjBkcCIKICAgICAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJ3cmFwX2NvbnRlbnQiCiAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dlaWdodD0iMSIKICAgICAgICAgICAgYW5kcm9pZDptYXhMaW5lcz0iMSIKICAgICAgICAgICAgYW5kcm9pZDplbGxpcHNpemU9ImVuZCIKICAgICAgICAgICAgYW5kcm9pZDp0ZXh0PSLmlrDnmoTorrDlvZUiIC8+CgogICAgICAgIDxUZXh0VmlldwogICAgICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL2luZGV4IgogICAgICAgICAgICBzdHlsZT0iQHN0eWxlL0NhcmRJbmRleCIKICAgICAgICAgICAgYW5kcm9pZDpsYXlvdXRfd2lkdGg9IndyYXBfY29udGVudCIKICAgICAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJ3cmFwX2NvbnRlbnQiCiAgICAgICAgICAgIGFuZHJvaWQ6dGV4dD0iMDEiIC8+CiAgICA8L0xpbmVhckxheW91dD4KCiAgICA8IS0tIOato+aWh++8mua1j+iniOaAgeeUqCBUZXh0Vmlld++8iOe9keWdgOWPr+eCue+8ie+8jOe8lui+keaAgeeUqCBFZGl0VGV4dO+8jOS4pOiAheWPoOaUviAtLT4KICAgIDxGcmFtZUxheW91dAogICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSIwZHAiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfd2VpZ2h0PSIxIgogICAgICAgIGFuZHJvaWQ6bGF5b3V0X21hcmdpblRvcD0iMTVkcCIKICAgICAgICBhbmRyb2lkOmJhY2tncm91bmQ9IkBjb2xvci9jYXJkIj4KCiAgICAgICAgPFNjcm9sbFZpZXcKICAgICAgICAgICAgYW5kcm9pZDppZD0iQCtpZC9zY3JvbGwiCiAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0ibWF0Y2hfcGFyZW50IgogICAgICAgICAgICBhbmRyb2lkOmJhY2tncm91bmQ9IkBhbmRyb2lkOmNvbG9yL3RyYW5zcGFyZW50IgogICAgICAgICAgICBhbmRyb2lkOmZpbGxWaWV3cG9ydD0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDpmYWRlU2Nyb2xsYmFycz0idHJ1ZSIKICAgICAgICAgICAgYW5kcm9pZDpzY3JvbGxiYXJzPSJub25lIgogICAgICAgICAgICBhbmRyb2lkOm92ZXJTY3JvbGxNb2RlPSJuZXZlciI+CgogICAgICAgICAgICA8Y29tLnN1aWppLm5vdGUuQm9keVRleHRWaWV3CiAgICAgICAgICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL3ZpZXciCiAgICAgICAgICAgICAgICBzdHlsZT0iQHN0eWxlL0NhcmRCb2R5IgogICAgICAgICAgICAgICAgYW5kcm9pZDpsYXlvdXRfd2lkdGg9Im1hdGNoX3BhcmVudCIKICAgICAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0id3JhcF9jb250ZW50IgogICAgICAgICAgICAgICAgYW5kcm9pZDp0ZXh0Q29sb3JIaW50PSJAY29sb3IvaGludCIgLz4KICAgICAgICA8L1Njcm9sbFZpZXc+CgogICAgICAgIDxFZGl0VGV4dAogICAgICAgICAgICBhbmRyb2lkOmlkPSJAK2lkL2VkaXQiCiAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0ibWF0Y2hfcGFyZW50IgogICAgICAgICAgICBhbmRyb2lkOmJhY2tncm91bmQ9IkBhbmRyb2lkOmNvbG9yL3RyYW5zcGFyZW50IgogICAgICAgICAgICBhbmRyb2lkOnBhZGRpbmc9IjBkcCIKICAgICAgICAgICAgYW5kcm9pZDpncmF2aXR5PSJ0b3B8c3RhcnQiCiAgICAgICAgICAgIGFuZHJvaWQ6dGV4dFNpemU9IjE3c3AiCiAgICAgICAgICAgIGFuZHJvaWQ6dGV4dENvbG9yPSJAY29sb3IvaW5rIgogICAgICAgICAgICBhbmRyb2lkOnRleHRDb2xvckhpbnQ9IkBjb2xvci9oaW50IgogICAgICAgICAgICBhbmRyb2lkOmxpbmVTcGFjaW5nTXVsdGlwbGllcj0iMS40MiIKICAgICAgICAgICAgYW5kcm9pZDppbmNsdWRlRm9udFBhZGRpbmc9ImZhbHNlIgogICAgICAgICAgICBhbmRyb2lkOmlucHV0VHlwZT0idGV4dE11bHRpTGluZXx0ZXh0Q2FwU2VudGVuY2VzfHRleHROb1N1Z2dlc3Rpb25zIgogICAgICAgICAgICBhbmRyb2lkOmltZU9wdGlvbnM9ImZsYWdOb0V4dHJhY3RVaSIKICAgICAgICAgICAgYW5kcm9pZDpzY3JvbGxiYXJzPSJub25lIgogICAgICAgICAgICBhbmRyb2lkOm92ZXJTY3JvbGxNb2RlPSJuZXZlciIKICAgICAgICAgICAgYW5kcm9pZDp2aXNpYmlsaXR5PSJnb25lIgogICAgICAgICAgICBhbmRyb2lkOmhpbnQ9IuiusOS4i+atpOWIu+KApiIgLz4KICAgIDwvRnJhbWVMYXlvdXQ+CgogICAgPCEtLSDlupXpg6jvvJrlt6bkvqfmj5DnpLrvvIzlj7PkvqfmuIXpmaQgLS0+CiAgICA8TGluZWFyTGF5b3V0CiAgICAgICAgYW5kcm9pZDppZD0iQCtpZC9mb290IgogICAgICAgIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJ3cmFwX2NvbnRlbnQiCiAgICAgICAgYW5kcm9pZDpsYXlvdXRfbWFyZ2luVG9wPSIxMmRwIgogICAgICAgIGFuZHJvaWQ6b3JpZW50YXRpb249Imhvcml6b250YWwiCiAgICAgICAgYW5kcm9pZDpncmF2aXR5PSJjZW50ZXJfdmVydGljYWwiPgoKICAgICAgICA8VGV4dFZpZXcKICAgICAgICAgICAgYW5kcm9pZDppZD0iQCtpZC9oaW50IgogICAgICAgICAgICBzdHlsZT0iQHN0eWxlL0NhcmRGb290IgogICAgICAgICAgICBhbmRyb2lkOmxheW91dF93aWR0aD0iMGRwIgogICAgICAgICAgICBhbmRyb2lkOmxheW91dF9oZWlnaHQ9IndyYXBfY29udGVudCIKICAgICAgICAgICAgYW5kcm9pZDpsYXlvdXRfd2VpZ2h0PSIxIgogICAgICAgICAgICBhbmRyb2lkOm1heExpbmVzPSIxIgogICAgICAgICAgICBhbmRyb2lkOnRleHQ9IiIgLz4KCiAgICAgICAgICAgIDxJbWFnZVZpZXcKICAgICAgICAgICAgICAgIGFuZHJvaWQ6aWQ9IkAraWQvY2xlYXIiCiAgICAgICAgICAgICAgICBhbmRyb2lkOmxheW91dF93aWR0aD0iMzBkcCIKICAgICAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0iMzBkcCIKICAgICAgICAgICAgICAgIGFuZHJvaWQ6bGF5b3V0X21hcmdpblJpZ2h0PSItNmRwIgogICAgICAgICAgICAgICAgYW5kcm9pZDpsYXlvdXRfbWFyZ2luRW5kPSItNmRwIgogICAgICAgICAgICAgICAgYW5kcm9pZDpzY2FsZVR5cGU9ImNlbnRlckluc2lkZSIKICAgICAgICAgICAgICAgIGFuZHJvaWQ6c3JjPSJAZHJhd2FibGUvaWNfY2xlYXIiCiAgICAgICAgICAgICAgICBhbmRyb2lkOmNvbnRlbnREZXNjcmlwdGlvbj0i5riF56m65pys5Y2h54mHIgogICAgICAgICAgICAgICAgYW5kcm9pZDpiYWNrZ3JvdW5kPSI/YW5kcm9pZDphdHRyL3NlbGVjdGFibGVJdGVtQmFja2dyb3VuZEJvcmRlcmxlc3MiIC8+CiAgICA8L0xpbmVhckxheW91dD4KPC9tZXJnZT4K
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 顶部：左侧时间/标题，右侧编号 -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/label"
+            style="@style/CardTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="新的记录" />
+
+        <TextView
+            android:id="@+id/index"
+            style="@style/CardIndex"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="01" />
+    </LinearLayout>
+
+    <!-- 正文：浏览态用 TextView（网址可点），编辑态用 EditText，两者叠放 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="15dp"
+        android:background="@color/card">
+
+        <ScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fillViewport="true"
+            android:fadeScrollbars="true"
+            android:scrollbars="none"
+            android:overScrollMode="never">
+
+            <com.suiji.note.BodyTextView
+                android:id="@+id/view"
+                style="@style/CardBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColorHint="@color/hint" />
+        </ScrollView>
+
+        <EditText
+            android:id="@+id/edit"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:padding="0dp"
+            android:gravity="top|start"
+            android:textSize="17sp"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/hint"
+            android:lineSpacingMultiplier="1.42"
+            android:includeFontPadding="false"
+            android:inputType="textMultiLine|textCapSentences|textNoSuggestions"
+            android:imeOptions="flagNoExtractUi"
+            android:scrollbars="none"
+            android:overScrollMode="never"
+            android:visibility="gone"
+            android:hint="记下此刻…" />
+    </FrameLayout>
+
+    <!-- 底部：左侧提示，右侧清除 -->
+    <LinearLayout
+        android:id="@+id/foot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/hint"
+            style="@style/CardFoot"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:text="" />
+
+            <ImageView
+                android:id="@+id/clear"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginRight="-6dp"
+                android:layout_marginEnd="-6dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_clear"
+                android:contentDescription="清空本卡片"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+    </LinearLayout>
+</merge>

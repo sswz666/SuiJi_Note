@@ -1,1 +1,22 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSDlv6vmjbfmlrnlvI/vvJrlhbPkuo7vvIjkv6Hmga/lnIbnjq/vvIkgLS0+Cjx2ZWN0b3IgeG1sbnM6YW5kcm9pZD0iaHR0cDovL3NjaGVtYXMuYW5kcm9pZC5jb20vYXBrL3Jlcy9hbmRyb2lkIgogICAgYW5kcm9pZDp3aWR0aD0iMjRkcCIKICAgIGFuZHJvaWQ6aGVpZ2h0PSIyNGRwIgogICAgYW5kcm9pZDp2aWV3cG9ydFdpZHRoPSIyNCIKICAgIGFuZHJvaWQ6dmlld3BvcnRIZWlnaHQ9IjI0Ij4KICAgIDxwYXRoCiAgICAgICAgYW5kcm9pZDpmaWxsQ29sb3I9IiMwMDAwMDAwMCIKICAgICAgICBhbmRyb2lkOnBhdGhEYXRhPSJNMTIsMy42IGE4LjQsOC40IDAgMSwwIDAsMTYuOCBhOC40LDguNCAwIDEsMCAwLC0xNi44IHoiCiAgICAgICAgYW5kcm9pZDpzdHJva2VDb2xvcj0iIzNDNDA0OSIKICAgICAgICBhbmRyb2lkOnN0cm9rZVdpZHRoPSIxLjkiIC8+CiAgICA8cGF0aAogICAgICAgIGFuZHJvaWQ6ZmlsbENvbG9yPSIjMDAwMDAwMDAiCiAgICAgICAgYW5kcm9pZDpwYXRoRGF0YT0iTTEyLDExIEwxMiwxNi42IgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlQ29sb3I9IiMzQzQwNDkiCiAgICAgICAgYW5kcm9pZDpzdHJva2VXaWR0aD0iMS45IgogICAgICAgIGFuZHJvaWQ6c3Ryb2tlTGluZUNhcD0icm91bmQiIC8+CiAgICA8cGF0aAogICAgICAgIGFuZHJvaWQ6ZmlsbENvbG9yPSIjM0M0MDQ5IgogICAgICAgIGFuZHJvaWQ6cGF0aERhdGE9Ik0xMiw3LjMgYTEuMSwxLjEgMCAxLDAgMCwyLjIgYTEuMSwxLjEgMCAxLDAgMCwtMi4yIHoiIC8+CjwvdmVjdG9yPgo=
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快捷方式：关于（信息圆环） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,3.6 a8.4,8.4 0 1,0 0,16.8 a8.4,8.4 0 1,0 0,-16.8 z"
+        android:strokeColor="#3C4049"
+        android:strokeWidth="1.9" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,11 L12,16.6"
+        android:strokeColor="#3C4049"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#3C4049"
+        android:pathData="M12,7.3 a1.1,1.1 0 1,0 0,2.2 a1.1,1.1 0 1,0 0,-2.2 z" />
+</vector>

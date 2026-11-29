@@ -1,1 +1,53 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaAojIOe6r+WRveS7pOihjOaehOW7uu+8iGFhcHQyICsgamF2YWMgKyBkOCArIGFwa3NpZ25lcu+8ie+8jOS4jeS+nei1liBHcmFkbGUKc2V0IC1lCgpTREs9L3Jvb3QvYW5kcm9pZC1zZGsKQlQ9JFNESy9idWlsZC10b29scy8zNC4wLjAKSkFSPSRTREsvcGxhdGZvcm1zL2FuZHJvaWQtMzQvYW5kcm9pZC5qYXIKT1VUPWJ1aWxkCgpybSAtcmYgIiRPVVQiCm1rZGlyIC1wICIkT1VUL3JlcyIgIiRPVVQvZ2VuIiAiJE9VVC9jbGFzc2VzIiAiJE9VVC9kZXgiCgplY2hvICI9PT4gYWFwdDIgY29tcGlsZSIKJEJUL2FhcHQyIGNvbXBpbGUgLS1kaXIgcmVzIC1vICIkT1VUL3Jlcy9yZXNvdXJjZXMuemlwIgoKZWNobyAiPT0+IGFhcHQyIGxpbmsiCiRCVC9hYXB0MiBsaW5rIC1vICIkT1VUL2Jhc2UuYXBrIiAtSSAiJEpBUiIgXAogICAgLS1tYW5pZmVzdCBBbmRyb2lkTWFuaWZlc3QueG1sIFwKICAgIC0tamF2YSAiJE9VVC9nZW4iIFwKICAgIC0tbWluLXNkay12ZXJzaW9uIDI2IC0tdGFyZ2V0LXNkay12ZXJzaW9uIDM0IFwKICAgIC0tdmVyc2lvbi1jb2RlIDMwIC0tdmVyc2lvbi1uYW1lIDMuMTQgXAogICAgLS1hdXRvLWFkZC1vdmVybGF5IFwKICAgICIkT1VUL3Jlcy9yZXNvdXJjZXMuemlwIgoKZWNobyAiPT0+IGphdmFjIgpqYXZhYyAtc291cmNlIDggLXRhcmdldCA4IC1ib290Y2xhc3NwYXRoICIkSkFSIiAtY3AgIiRKQVIiIFwKICAgIC1lbmNvZGluZyBVVEYtOCAtbm93YXJuIC1kICIkT1VUL2NsYXNzZXMiIFwKICAgICQoZmluZCBzcmMgIiRPVVQvZ2VuIiAtbmFtZSAnKi5qYXZhJykKCmVjaG8gIj09PiBkOCIKJEJUL2Q4IC0tcmVsZWFzZSAtLW1pbi1hcGkgMjYgLS1saWIgIiRKQVIiIC0tb3V0cHV0ICIkT1VUL2RleCIgXAogICAgJChmaW5kICIkT1VUL2NsYXNzZXMiIC1uYW1lICcqLmNsYXNzJykKCmNwICIkT1VUL2Jhc2UuYXBrIiAiJE9VVC91bnNpZ25lZC5hcGsiCihjZCAiJE9VVCIgJiYgemlwIC1xIC1qIHVuc2lnbmVkLmFwayBkZXgvY2xhc3Nlcy5kZXgpCgplY2hvICI9PT4gemlwYWxpZ24iCiRCVC96aXBhbGlnbiAtZiAtcCA0ICIkT1VUL3Vuc2lnbmVkLmFwayIgIiRPVVQvYWxpZ25lZC5hcGsiCgppZiBbICEgLWYga2V5c3RvcmUuamtzIF07IHRoZW4KICAgIGtleXRvb2wgLWdlbmtleXBhaXIgLWtleXN0b3JlIGtleXN0b3JlLmprcyAtc3RvcmVwYXNzIHN1aWppMTIzNCAta2V5cGFzcyBzdWlqaTEyMzQgXAogICAgICAgIC1hbGlhcyBzdWlqaSAta2V5YWxnIFJTQSAta2V5c2l6ZSAyMDQ4IC12YWxpZGl0eSAxMDAwMCBcCiAgICAgICAgLWRuYW1lICJDTj1TdWlqaSwgT1U9QXBwLCBPPVN1aWppLCBMPUJlaWppbmcsIFNUPUJlaWppbmcsIEM9Q04iID4gL2Rldi9udWxsIDI+JjEKZmkKCmVjaG8gIj09PiBzaWduIgokQlQvYXBrc2lnbmVyIHNpZ24gLS1rcyBrZXlzdG9yZS5qa3MgLS1rcy1wYXNzIHBhc3M6c3VpamkxMjM0IC0ta2V5LXBhc3MgcGFzczpzdWlqaTEyMzQgXAogICAgLS12MS1zaWduaW5nLWVuYWJsZWQgdHJ1ZSAtLXYyLXNpZ25pbmctZW5hYmxlZCB0cnVlIFwKICAgIC0tb3V0ICIkT1VUL3N1aWppLmFwayIgIiRPVVQvYWxpZ25lZC5hcGsiCgokQlQvYXBrc2lnbmVyIHZlcmlmeSAiJE9VVC9zdWlqaS5hcGsiCiRCVC9hYXB0MiBkdW1wIGJhZGdpbmcgIiRPVVQvc3VpamkuYXBrIiB8IGhlYWQgLTMKZWNobyAiPT0+IE9LOiAkT1VUL3N1aWppLmFwayAoJChkdSAtaCAiJE9VVC9zdWlqaS5hcGsiIHwgY3V0IC1mMSkpIgo=
+#!/usr/bin/env bash
+# 纯命令行构建（aapt2 + javac + d8 + apksigner），不依赖 Gradle
+set -e
+
+SDK=/root/android-sdk
+BT=$SDK/build-tools/34.0.0
+JAR=$SDK/platforms/android-34/android.jar
+OUT=build
+
+rm -rf "$OUT"
+mkdir -p "$OUT/res" "$OUT/gen" "$OUT/classes" "$OUT/dex"
+
+echo "==> aapt2 compile"
+$BT/aapt2 compile --dir res -o "$OUT/res/resources.zip"
+
+echo "==> aapt2 link"
+$BT/aapt2 link -o "$OUT/base.apk" -I "$JAR" \
+    --manifest AndroidManifest.xml \
+    --java "$OUT/gen" \
+    --min-sdk-version 26 --target-sdk-version 34 \
+    --auto-add-overlay \
+    -A assets \
+    "$OUT/res/resources.zip"
+
+echo "==> javac"
+javac -source 8 -target 8 -bootclasspath "$JAR" -cp "$JAR" \
+    -encoding UTF-8 -nowarn -d "$OUT/classes" \
+    $(find src "$OUT/gen" -name '*.java')
+
+echo "==> d8"
+$BT/d8 --release --min-api 26 --lib "$JAR" --output "$OUT/dex" \
+    $(find "$OUT/classes" -name '*.class')
+
+cp "$OUT/base.apk" "$OUT/unsigned.apk"
+(cd "$OUT" && zip -q -j unsigned.apk dex/classes.dex)
+
+echo "==> zipalign"
+$BT/zipalign -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
+
+if [ ! -f keystore.jks ]; then
+    keytool -genkeypair -keystore keystore.jks -storepass suiji1234 -keypass suiji1234 \
+        -alias suiji -keyalg RSA -keysize 2048 -validity 10000 \
+        -dname "CN=Suiji, OU=App, O=Suiji, L=Beijing, ST=Beijing, C=CN" > /dev/null 2>&1
+fi
+
+echo "==> sign"
+$BT/apksigner sign --ks keystore.jks --ks-pass pass:suiji1234 --key-pass pass:suiji1234 \
+    --v1-signing-enabled true --v2-signing-enabled true \
+    --out "$OUT/suiji.apk" "$OUT/aligned.apk"
+
+$BT/apksigner verify "$OUT/suiji.apk"
+$BT/aapt2 dump badging "$OUT/suiji.apk" | head -3
+echo "==> OK: $OUT/suiji.apk ($(du -h "$OUT/suiji.apk" | cut -f1))"

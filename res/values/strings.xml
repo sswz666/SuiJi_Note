@@ -1,1 +1,31 @@
-PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHJlc291cmNlcz4KICAgIDxzdHJpbmcgbmFtZT0iYXBwX25hbWUiPumaj+iusDwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJoaW50Ij7lhpnngrnku4DkuYjigKY8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iZG9uZSI+5a6M5oiQPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImNsZWFyIj7muIXpmaQ8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iZHJhd2VyIj7lhajpg6jorrDlvZU8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iZHJhd2VyX3RpdGxlIj7lhajpg6jpmo/orrA8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0iY2xvc2UiPui/lOWbnjwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJlbXB0eV9jYXJkIj7nqbrnmb3ljaHniYc8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ibmV3X2NhcmQiPu+8iyDmlrDlu7rkuIDlvKA8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0idGlwIj7lt6blj7Pmu5HliqjliIfmjaIgwrcg54K55oyJ5Y2h54mH57yW6L6RPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9ImNsZWFyZWQiPuW3sua4hemZpDwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJzYXZlX2ZhaWxlZCI+5L+d5a2Y5aSx6LSlPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InRpbGVfbGFiZWwiPumaj+iusDwvc3RyaW5nPgoKICAgIDwhLS0g6K6+572u6aG1IC8g5qGM6Z2i5b+r5o235pa55byPIC0tPgogICAgPHN0cmluZyBuYW1lPSJzZXR0aW5nc190aXRsZSI+6K6+572uPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InNob3J0Y3V0X3NldHRpbmdzIj7orr7nva48L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2hvcnRjdXRfc2V0dGluZ3NfbG9uZyI+5Liq5oCn5YyW6K6+572uPC9zdHJpbmc+CiAgICA8c3RyaW5nIG5hbWU9InNob3J0Y3V0X2Fib3V0Ij7lhbPkuo48L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2hvcnRjdXRfYWJvdXRfbG9uZyI+5YWz5LqO6ZqP6K6wIMK3IEdpdEh1Yjwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJhYm91dF9yb3ciPuWFs+S6jumaj+iusDwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJzZXR0aW5nc19ub3RlIj7mlLnliqjkvJrnq4vljbPkv53lrZjvvIzov5Tlm57ljaHniYfljbPlj6/nnIvliLDjgII8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2VjdGlvbl9jYXJkIj7ljaHniYfpopzoibI8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2VjdGlvbl9pbmsiPuaWh+Wtl+minOiJsjwvc3RyaW5nPgogICAgPHN0cmluZyBuYW1lPSJzZWN0aW9uX3NwIj7lrZflj7c8L3N0cmluZz4KICAgIDxzdHJpbmcgbmFtZT0ic2VjdGlvbl9hYm91dCI+5YWz5LqOPC9zdHJpbmc+CjwvcmVzb3VyY2VzPgo=
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">随记</string>
+    <string name="close">返回</string>
+    <string name="tile_label">随记</string>
+
+    <!-- 设置页 / 桌面快捷方式 -->
+    <string name="settings_title">设置</string>
+    <string name="shortcut_settings">设置</string>
+    <string name="shortcut_settings_long">个性化设置</string>
+    <string name="shortcut_about">关于</string>
+    <string name="shortcut_about_long">关于随记 · GitHub</string>
+    <string name="about_row">关于随记</string>
+    <string name="settings_note">改动会立即保存，返回卡片即可看到。</string>
+    <string name="section_bg">背景</string>
+    <string name="bg_tip">10 个底色、34 张插画，或者导入你自己的照片。长按照片可以删掉。</string>
+    <string name="import_action">导入</string>
+    <string name="section_ink">文字颜色</string>
+    <string name="ink_auto">自动</string>
+    <string name="section_veil">背景浓度</string>
+    <string name="veil_tip">蒙层的浓淡：往右字更清楚、画面更淡；往左画面更透</string>
+    <string name="section_blur">背景虚化</string>
+    <string name="blur_tip">把背景糊掉一点，字就更好认；插画和照片都管用</string>
+    <string name="bold_body">正文加粗</string>
+    <string name="section_sp">字号</string>
+    <string name="delete_photo_title">删除这张背景图？</string>
+    <string name="delete_photo_sub">删掉之后卡片回到原来的底色，想用再导入一次</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="section_about">关于</string>
+</resources>
