@@ -11,7 +11,7 @@
 
 ## 安装
 
-把 `随记-4.6.apk` 传到手机，点击安装（需允许「安装未知来源应用」）。
+直接下 [随记-4.6.apk](https://github.com/sswz666/SuiJi_Note/releases/download/v4.6/SuiJi-4.6.apk)，传到手机点安装（需允许「安装未知来源应用」）。
 要求：Android 8.0 (API 26) 及以上。覆盖安装不会清掉已有记录。
 
 ## 4.6 · 两个小改
