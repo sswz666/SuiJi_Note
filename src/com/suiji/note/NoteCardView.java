@@ -24,9 +24,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 /**
  * 一张卡片：顶部（时间 / 编号）、正文（浏览态 TextView + 编辑态 EditText 叠放）、底部（提示 / 清除）。
  * 卡片只负责渲染与命中判定，翻页、上浮、保存等由 MainActivity 控制。
@@ -60,17 +57,6 @@ public class NoteCardView extends LinearLayout {
     public interface TouchObserver {
         void onCardTouch(MotionEvent event);
     }
-
-    /**
-     * 链接：字符集必须写成显式 ASCII。
-     *
-     * Android 的 java.util.regex 是 ICU 实现，{@code \w} 默认 Unicode-aware，
-     * 会把「https://a.xyz进行渗透测试」里的中文一并算进链接；
-     * 写成 A-Za-z0-9 之后，链接到 .xyz 就停住，后面的中文不再被吞。
-     */
-    private static final Pattern URL = Pattern.compile(
-            "(?:https?://|www\\.)[A-Za-z0-9\\-._~:/?#\\[\\]@!$&'()*+,;=%]+",
-            Pattern.CASE_INSENSITIVE);
 
     // 一次手势只允许一个方向：横向翻页，或者纵向滚正文。
     // 两者同时生效时，卡片一边横移、正文一边上下滚，看着就是卡片「抽一下」。
@@ -576,11 +562,44 @@ public class NoteCardView extends LinearLayout {
         }
     }
 
+    /**
+     * 点正文时算光标该落在哪个字符上。
+     *
+     * 浏览态和编辑态的正文用同一个宽度、同一个字号，所以这里量出来的偏移
+     * 可以直接给 EditText 用。返回 -1 表示「不在正文范围内」，由调用方
+     * 退回默认的「放到末尾」——点页眉、页脚、卡片下方空白都属于这种。
+     */
+    public int caretForTap(float screenX, float screenY) {
+        if (view == null || view.getVisibility() != VISIBLE) return -1;
+        Layout l = view.getLayout();
+        if (l == null || l.getLineCount() <= 0) return -1;
+
+        int[] loc = new int[2];
+        view.getLocationOnScreen(loc);
+        float x = screenX - loc[0] - view.getTotalPaddingLeft();
+        float y = screenY - loc[1] - view.getTotalPaddingTop();
+
+        // 上下留一点容差：贴着第一行上方或最后一行下方的点击仍然算「点在文字上」
+        float tol = Ui.dp(getContext(), 6);
+        if (y < -tol || y > l.getHeight() + tol) return -1;
+
+        int line = l.getLineForVertical((int) Math.max(0f, Math.min(y, l.getHeight() - 1f)));
+        int off = l.getOffsetForHorizontal(line, Math.max(0f, x));
+        return Math.max(0, Math.min(off, view.getText().length()));
+    }
+
+    /** 进入编辑；caret 为 -1 时光标放到末尾。 */
     public void beginEdit(String text) {
+        beginEdit(text, -1);
+    }
+
+    public void beginEdit(String text, int caret) {
         clearBodySelection();
         if (edit.getParent() == null) body.addView(edit, editLp);
         edit.setText(text);
-        if (!TextUtils.isEmpty(text)) edit.setSelection(text.length());
+        if (!TextUtils.isEmpty(text)) {
+            edit.setSelection(caret < 0 ? text.length() : Math.min(caret, text.length()));
+        }
         edit.setHint("记下此刻…");
         scroll.setVisibility(GONE);
         edit.setVisibility(VISIBLE);
@@ -706,18 +725,9 @@ public class NoteCardView extends LinearLayout {
 
     private CharSequence linkify(String text) {
         SpannableString ss = new SpannableString(text);
-        Matcher m = URL.matcher(text);
-        while (m.find()) {
-            int s = m.start();
-            int e = m.end();
-            // 尾部标点不算链接；再兜一层非 ASCII（全角字符、中文）——
-            // 正则已经限制成 ASCII，但这里防的是以后有人改宽字符集。
-            while (e > s && ".,;:!?，。；：！？、）)】」』”’\"'>".indexOf(text.charAt(e - 1)) >= 0) e--;
-            while (e > s && text.charAt(e - 1) > 0x7E) e--;
-            if (e - s < 5) continue;
-            String raw = text.substring(s, e);
-            String href = raw.startsWith("http") ? raw : "http://" + raw;
-            ss.setSpan(new LinkSpan(href), s, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        for (Links.Link link : Links.find(text)) {
+            ss.setSpan(new LinkSpan(link.url), link.start, link.end,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return ss;
     }

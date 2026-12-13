@@ -11,8 +11,20 @@
 
 ## 安装
 
-直接下 [随记-4.6.apk](https://github.com/sswz666/SuiJi_Note/releases/download/v4.6/SuiJi-4.6.apk)，传到手机点安装（需允许「安装未知来源应用」）。
+直接下 [随记-5.0.apk](https://github.com/sswz666/SuiJi_Note/releases/download/v5.0/SuiJi-5.0.apk)，传到手机点安装（需允许「安装未知来源应用」）。
 要求：Android 8.0 (API 26) 及以上。覆盖安装不会清掉已有记录。
+
+## 5.0 · 点哪写哪 + 一次代码整理
+
+- **点哪写哪**：点正文里的某个字，进编辑后光标就落在那个字上，不再一律跳到末尾。
+  点页眉时间、页脚字数、正文下方空白仍是末尾。
+- **拆类**：`MainActivity` 里「全部记录」抽屉整块搬进 `NoteDrawer`（列表构建、滚动定位、
+  限高、长按删除、新建跳转）；网址识别搬到 `Links`；设置面板不再 `instanceof MainActivity`，
+  改用 `SettingsPanel.Host` 回调。主界面 1514 → 1320 行。
+- **去重**：键盘收起判定、卡片淡入、位移复位、胶囊显隐、外观套用、静息摆放各收敛成一个方法；
+  两个滑块的监听合并成 `setupSlider`，浓度实时生效、虚化仍松手才算。
+- **构建**：`build.sh` 兼容 JDK 9+（`-bootclasspath` 在新 JDK 里已移除）。
+- 版本号从 5.0 重新计数，`versionCode` 50。
 
 ## 4.6 · 两个小改
 

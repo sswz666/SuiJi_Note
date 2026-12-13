@@ -72,7 +72,15 @@ class SettingsPanel extends FrameLayout {
     private static final float SP_MAX = 30f;
     private static final int PER_ROW = 5;
 
+    /** 面板与宿主之间的全部耦合：关掉自己、外观变了让主界面重读一遍。 */
+    interface Host {
+        void onClose();
+
+        void onLookChanged();
+    }
+
     private final Activity host;
+    private final Host callbacks;
     private final SharedPreferences prefs;
 
     private int kind = Look.SOLID;
@@ -100,9 +108,10 @@ class SettingsPanel extends FrameLayout {
     private ImageCropView cropView;
     private View confirmLayer;
 
-    SettingsPanel(Activity activity) {
+    SettingsPanel(Activity activity, Host callbacks) {
         super(activity);
         host = activity;
+        this.callbacks = callbacks;
         prefs = activity.getSharedPreferences(Look.PREF, Activity.MODE_PRIVATE);
 
         setBackgroundColor(getResources().getColor(R.color.settings_bg));
@@ -197,9 +206,7 @@ class SettingsPanel extends FrameLayout {
     }
 
     private void close() {
-        if (host instanceof MainActivity) {
-            ((MainActivity) host).hideSettings();
-        }
+        callbacks.onClose();
     }
 
     private String versionName() {
@@ -301,14 +308,8 @@ class SettingsPanel extends FrameLayout {
     /** 导入的那张图：单击选中，长按删掉。 */
     private View photoCell() {
         final boolean selected = kind == Look.PHOTO;
-        Bitmap photo = Look.loadPhoto(host);
         View v = new View(host);
-        int base = photo == null ? 0xFFFFFFFF : Look.avgColor(photo);
-        v.setBackground(new CardBgDrawable(base,
-                selected ? accent : Ui.blend(0xFF000000, base, 0.14f),
-                Ui.dp(host, 15), Ui.dp(host, selected ? 2.5f : 1f),
-                photo, 1f, 0xFFFFFFFF,
-                photo == null ? 0f : Math.min(0.40f, Look.veilFor(photo))));
+        v.setBackground(imageCellBg(Look.loadPhoto(host), selected, 0.40f));
         v.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -328,14 +329,9 @@ class SettingsPanel extends FrameLayout {
 
     private View patternCell(final String name) {
         boolean selected = kind == Look.PATTERN && name.equals(pattern);
-        Bitmap bmp = Patterns.load(host, name, Patterns.THUMB_PX);
-        int base = bmp == null ? 0xFFFFFFFF : Look.avgColor(bmp);
         View v = new View(host);
-        v.setBackground(new CardBgDrawable(base,
-                selected ? accent : Ui.blend(0xFF000000, base, 0.14f),
-                Ui.dp(host, 15), Ui.dp(host, selected ? 2.5f : 1f),
-                bmp, 1f, 0xFFFFFFFF,
-                bmp == null ? 0f : Math.min(0.38f, Look.veilFor(bmp))));
+        v.setBackground(imageCellBg(Patterns.load(host, name, Patterns.THUMB_PX),
+                selected, 0.38f));
         v.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -345,6 +341,19 @@ class SettingsPanel extends FrameLayout {
             }
         });
         return v;
+    }
+
+    /**
+     * 缩略图底：图片铺满 + 一层蒙版压住花纹，选中时描边换成主题色。
+     * 底色取图片平均色，边缘过渡才不会露出白边（同 CardBgDrawable 的注释）。
+     */
+    private CardBgDrawable imageCellBg(Bitmap bmp, boolean selected, float veilCap) {
+        int base = bmp == null ? 0xFFFFFFFF : Look.avgColor(bmp);
+        return new CardBgDrawable(base,
+                selected ? accent : Ui.blend(0xFF000000, base, 0.14f),
+                Ui.dp(host, 15), Ui.dp(host, selected ? 2.5f : 1f),
+                bmp, 1f, 0xFFFFFFFF,
+                bmp == null ? 0f : Math.min(veilCap, Look.veilFor(bmp)));
     }
 
     private void styleImport() {
@@ -447,21 +456,30 @@ class SettingsPanel extends FrameLayout {
 
     // -------------------------------------------------------------- 浓度与虚化
 
-    private void setupVeil() {
-        SeekBar sb = (SeekBar) findViewById(R.id.veil_seek);
-        sb.setMax(20);
-        sb.setProgress(veilStep);
-        veilValue.setText(veilLabel());
+    /** 一条滑块的刻度：写进状态并返回要显示的文案。 */
+    private interface SliderBind {
+        String apply(int step);
+    }
+
+    /**
+     * 两个滑块的行为只差一点：浓度拖动过程中实时生效，虚化要等松手
+     * （模糊要遍历整张图的像素，拖动过程中每格都算会卡）。
+     *
+     * @param live 为真时每格都提交外观，为假时只在松手那一刻提交
+     */
+    private void setupSlider(int id, final TextView label, int max, int value,
+                             final boolean live, final SliderBind bind) {
+        final SeekBar sb = (SeekBar) findViewById(id);
+        if (sb == null) return;
+        sb.setMax(max);
+        sb.setProgress(value);
+        label.setText(bind.apply(value));
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 if (!fromUser) return;
-                veilStep = progress;
-                veilValue.setText(veilLabel());
-                syncLook(false);
-                persist();
-                refreshPreview();
-                if (host instanceof MainActivity) ((MainActivity) host).applyLook();
+                label.setText(bind.apply(progress));
+                if (live) commitLook();
             }
 
             @Override
@@ -470,6 +488,25 @@ class SettingsPanel extends FrameLayout {
 
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+                if (!live) commitLook();
+            }
+        });
+    }
+
+    /** 滑块改动落地：重算外观、写盘、刷新预览，再让卡片本体重读一遍。 */
+    private void commitLook() {
+        syncLook(false);
+        persist();
+        refreshPreview();
+        callbacks.onLookChanged();
+    }
+
+    private void setupVeil() {
+        setupSlider(R.id.veil_seek, veilValue, 20, veilStep, true, new SliderBind() {
+            @Override
+            public String apply(int step) {
+                veilStep = step;
+                return veilLabel();
             }
         });
     }
@@ -481,34 +518,12 @@ class SettingsPanel extends FrameLayout {
         return pct + "%";
     }
 
-    /**
-     * 虚化只在松手时算：模糊要遍历整张图的像素，拖动过程中每格都算会卡。
-     * 拖的时候只更新数字，松手才真正重建背景。
-     */
     private void setupBlur() {
-        SeekBar sb = (SeekBar) findViewById(R.id.blur_seek);
-        sb.setMax(Look.BLUR_MAX);
-        sb.setProgress(blurStep);
-        blurValue.setText(blurLabel());
-        sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+        setupSlider(R.id.blur_seek, blurValue, Look.BLUR_MAX, blurStep, false, new SliderBind() {
             @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                if (!fromUser) return;
-                blurStep = progress;
-                blurValue.setText(blurLabel());
-            }
-
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                syncLook(false);
-                persist();
-                refreshPreview();
-                // 卡片本体不在本面板里，让主界面重新读一遍外观
-                if (host instanceof MainActivity) ((MainActivity) host).applyLook();
+            public String apply(int step) {
+                blurStep = step;
+                return blurLabel();
             }
         });
     }
@@ -717,7 +732,7 @@ class SettingsPanel extends FrameLayout {
             kind = Look.SOLID;
             look = Look.of(host, kind, cardBg, inkPref, veilStep, pattern, blurStep);
             persist();
-            if (host instanceof MainActivity) ((MainActivity) host).applyLook();
+            callbacks.onLookChanged();
         }
         buildBackground();
         refreshPreview();
@@ -764,7 +779,7 @@ class SettingsPanel extends FrameLayout {
         if (rebuild) buildBackground();
         buildInks();
         refreshPreview();
-        if (host instanceof MainActivity) ((MainActivity) host).applyLook();
+        callbacks.onLookChanged();
     }
 
     private void persist() {

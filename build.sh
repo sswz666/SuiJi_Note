@@ -23,7 +23,16 @@ $BT/aapt2 link -o "$OUT/base.apk" -I "$JAR" \
     "$OUT/res/resources.zip"
 
 echo "==> javac"
-javac -source 8 -target 8 -bootclasspath "$JAR" -cp "$JAR" \
+# JDK 8 需要 -bootclasspath 才能用 android.jar 的 java.* 类；
+# JDK 9+ 已经移除该参数，把 android.jar 放 -cp 里即可（重复的 java.* 会被忽略）。
+JAVAC_MAJOR=$(javac -version 2>&1 | sed -E 's/^javac ([0-9]+).*/\1/')
+if [ "$JAVAC_MAJOR" = "1" ]; then JAVAC_MAJOR=8; fi   # javac 1.8 的写法
+if [ "$JAVAC_MAJOR" -ge 9 ] 2>/dev/null; then
+    JAVAC_BOOT=""
+else
+    JAVAC_BOOT="-bootclasspath $JAR"
+fi
+javac -source 8 -target 8 $JAVAC_BOOT -cp "$JAR" \
     -encoding UTF-8 -nowarn -d "$OUT/classes" \
     $(find src "$OUT/gen" -name '*.java')
 

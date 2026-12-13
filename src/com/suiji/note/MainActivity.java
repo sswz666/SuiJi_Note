@@ -18,7 +18,6 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 /**
@@ -36,6 +35,16 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
     private static final float IDLE_RATIO = 0.44f;        // 静息卡片高度占比（竖屏）
     private static final float IDLE_RATIO_LAND = 0.70f;   // 横屏纵向空间紧，卡片占满大半屏
 
+    /** 长按超过这个时长算「选字」，抬手时不再当成点卡片进编辑。 */
+    private static final long LONG_PRESS_MS = 420;
+    /** 进编辑后这么久之内不判定「键盘已收起」，避开弹出动画的那几帧。 */
+    private static final long IME_SETTLE_MS = 350;
+    /** 松手翻页：位移超过卡宽的这个比例，或横向速度够快。 */
+    private static final float FLICK_RATIO = 0.3f;
+    private static final float FLICK_VELOCITY = 0.55f;    // px/ms
+    /** 没有相邻卡可滑时，位移只跟到这个比例，制造边界阻尼。 */
+    private static final float EDGE_DAMP = 0.3f;
+
     /** 快捷方式「设置」经 SettingsActivity 转发过来的标记。 */
     static final String EXTRA_OPEN_SETTINGS = "open_settings";
 
@@ -44,16 +53,10 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
     private FrameLayout root;
     private NoteCardView card;
     private View pill;
-    private View scrim;
-    private LinearLayout panel;
-    private LinearLayout panelList;
-    private ScrollView panelScroll;
-    private TextView panelCount;
-    private TextView panelAdd;
+    private NoteDrawer drawer;
 
     private NoteStore store;
     private boolean editing;
-    private boolean drawerOpen;
     private boolean imeShown;
 
     private float geo;           // 0 = 下半屏，1 = 上半屏
@@ -75,6 +78,25 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
             if (editing && imeHeight == 0 && !imeShown) endEdit();
         }
     };
+
+    /**
+     * 键盘动画走完了才允许判定「收起」。刚进编辑的 350ms 内一律不判，
+     * 否则键盘弹出过程中的第一帧会被当成「已经收起」。
+     */
+    private boolean imeSettled() {
+        return System.currentTimeMillis() - editStartedAt > IME_SETTLE_MS;
+    }
+
+    private void markImeShown() {
+        imeShown = true;
+        card.removeCallbacks(endOnImeHidden);
+    }
+
+    private void scheduleEndOnImeHidden() {
+        imeShown = false;
+        card.removeCallbacks(endOnImeHidden);
+        card.postDelayed(endOnImeHidden, 150);
+    }
 
     private float downX, downY, lastX;
     private long lastMoveT;
@@ -338,21 +360,42 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
     private void bindViews() {
         root = (FrameLayout) findViewById(R.id.root);
         card = (NoteCardView) findViewById(R.id.card);
-        pill = (View) findViewById(R.id.pill);
-        scrim = findViewById(R.id.scrim);
-        panel = (LinearLayout) findViewById(R.id.panel);
-        panelList = (LinearLayout) findViewById(R.id.panel_list);
-        panelScroll = (ScrollView) findViewById(R.id.panel_scroll);
-        panelCount = (TextView) findViewById(R.id.panel_count);
-        panelAdd = (TextView) findViewById(R.id.panel_add);
-        panelAdd.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                addFromDrawer();
-            }
-        });
+        pill = findViewById(R.id.pill);
         touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
         card.setListener(this);
+
+        // 抽屉只通过这几个回调碰主界面：拿主题色、量高度、数据变了重绑卡片
+        drawer = new NoteDrawer(this, store, root, new NoteDrawer.Host() {
+            @Override
+            public int accent() {
+                return accentColor;
+            }
+
+            @Override
+            public int availableHeight() {
+                return availableH();
+            }
+
+            @Override
+            public void onNotesChanged(boolean fade) {
+                bindCurrent();
+                if (fade) fadeInCard();
+            }
+
+            @Override
+            public void vibrate() {
+                Ui.haptic(card);
+            }
+        });
+
+        pill.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (drawer.isOpen()) return;
+                if (editing) endEdit();
+                drawer.open();
+            }
+        });
     }
 
     private void computeMetrics() {
@@ -369,17 +412,9 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         pill.setLayoutParams(plp);
 
         // 横屏 / 平板上抽屉不拉满整屏，居中限宽更像一张面板
-        if (panel != null) {
-            int w = root.getWidth();
-            if (w <= 0) w = getResources().getDisplayMetrics().widthPixels;
-            int pw = Math.min(w, Ui.dp(this, 560));
-            FrameLayout.LayoutParams panelLp = (FrameLayout.LayoutParams) panel.getLayoutParams();
-            if (panelLp.width != pw || panelLp.gravity != (Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL)) {
-                panelLp.width = pw;
-                panelLp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-                panel.setLayoutParams(panelLp);
-            }
-        }
+        int w = root.getWidth();
+        if (w <= 0) w = getResources().getDisplayMetrics().widthPixels;
+        if (drawer != null) drawer.applyWidth(w);
     }
 
     private boolean isLandscape() {
@@ -437,7 +472,11 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         int h = availableH();
         if (h <= 0) return;
         computeIdleGeometry(h);
+        placeIdleCard();
+    }
 
+    /** 把卡片摆到静息位（下半屏）。不重算胶囊留白，那由 computeMetrics 负责。 */
+    private void placeIdleCard() {
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) card.getLayoutParams();
         applyCardBox(lp);
         lp.topMargin = idleTop;
@@ -457,10 +496,10 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         if (h <= 0) return;
         computeIdleGeometry(h);
 
-        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) card.getLayoutParams();
-        applyCardBox(lp);
-        lp.topMargin = idleTop;
         if (editing) {
+            FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) card.getLayoutParams();
+            applyCardBox(lp);
+            lp.topMargin = idleTop;
             card.setCompactEdit(isLandscape());
             // 编辑态保持「顶到状态栏下、底边贴键盘」，宽度跟着新屏幕重算
             int room = h - editTopPx() - Ui.dp(this, 20);
@@ -470,10 +509,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
             geo = 1f;
             clampHeight(h);
         } else {
-            lp.height = idleHeight;
-            card.setLayoutParams(lp);
-            card.setTranslationY(0f);
-            geo = 0f;
+            placeIdleCard();
         }
         computeMetrics();
     }
@@ -501,6 +537,24 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         if (Math.abs(lp.height - target) > 2) {
             lp.height = target;
             card.setLayoutParams(lp);
+        }
+    }
+
+    /**
+     * 键盘高度变了。编辑态下据此决定把卡片拉高还是收起来：
+     * 高度在涨说明键盘正在弹出，此时不拉高卡片——否则卡片会在下落动画
+     * 开始前先「长高」，看起来像先变形再掉落。
+     */
+    private void onImeChanged(int ime) {
+        boolean wasUp = imeHeight > 0;
+        imeHeight = ime;
+        if (!editing) return;
+        if (ime > 0) {
+            markImeShown();
+            if (lastIme < 0 || ime >= lastIme) clampHeight(availableH());
+        } else if ((wasUp || imeShown) && imeSettled()) {
+            // 键盘被收回（按返回键等）：等同于失去焦点，收卡保存
+            scheduleEndOnImeHidden();
         }
     }
 
@@ -551,6 +605,18 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         card.bind(n.text, label, store.getIndex() + 1);
     }
 
+    /** 把翻页 / 淡入留下的位移与透明度归零，后续动画从干净状态起步。 */
+    private void resetCardTransform() {
+        card.setTranslationX(0f);
+        card.setAlpha(1f);
+    }
+
+    /** 卡片内容整体换掉时淡入一次，避免文字「啪」地跳变。 */
+    private void fadeInCard() {
+        card.setAlpha(0f);
+        card.animate().alpha(1f).setDuration(220).start();
+    }
+
     /**
      * 应用设置面板的配色与字号。
      * 只动颜色和字号，不做 layoutIdle —— 在 onResume 里重排时 insets 还没刷新，
@@ -565,16 +631,22 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
             bodySp = sp;
             card.setBodyTextSize(sp);
         }
-        card.setLook(look.bg, look.ink, look.accent, look.art,
-                look.veilColor, look.veil, look.isPhoto());
-        card.setBold(Look.isBold(this));
+        applyLookTo(card);
         if (peer != null) {
             peer.setBodyTextSize(bodySp);
-            peer.setLook(look.bg, look.ink, look.accent, look.art,
-                    look.veilColor, look.veil, look.isPhoto());
-            peer.setBold(Look.isBold(this));
+            applyLookTo(peer);
         }
         applyAccent(look.accent);
+    }
+
+    /**
+     * 把当前外观整份套到一张卡上（真卡或翻页替身）。
+     * 两张卡必须完全一致，否则翻页时颜色会「跳」。
+     */
+    private void applyLookTo(NoteCardView target) {
+        target.setLook(look.bg, look.ink, look.accent, look.art,
+                look.veilColor, look.veil, look.isPhoto());
+        target.setBold(Look.isBold(this));
     }
 
     /**
@@ -589,22 +661,37 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         if (pill instanceof android.widget.ImageView) {
             ((android.widget.ImageView) pill).setColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN);
         }
-        if (panelAdd != null) panelAdd.setTextColor(c);
-        if (panelCount != null) panelCount.setTextColor(Ui.blend(c, 0xFFFFFFFF, 0.55f));
-        if (changed && drawerOpen) buildTiles(false);
+        if (drawer != null) drawer.applyAccent(c, changed);
     }
 
     private void enterEdit() {
+        enterEdit(-1);
+    }
+
+    /**
+     * 进入编辑。caret 是光标落点（-1 = 文本末尾）：
+     * 点正文某处进来时会带上点击位置，光标就落在那个字上。
+     */
+    private void enterEdit(int caret) {
         if (editing) return;
         editing = true;
         imeShown = false;
         card.removeCallbacks(endOnImeHidden);
         editStartedAt = System.currentTimeMillis();
-        card.setTranslationX(0f);
         card.animate().cancel();
-        card.setAlpha(1f);
+        resetCardTransform();
         card.setCompactEdit(isLandscape());     // 横屏键盘吃掉半屏，收起页眉页脚
-        card.beginEdit(store.current().text);
+        card.beginEdit(store.current().text, caret);
+        requestKeyboard();
+        animateGeo(1f);
+        showPill(false);
+    }
+
+    /**
+     * 键盘不一定第一次就弹出来（透明窗口 + Dialog 主题），分两次催：
+     * 70ms 后正常请求一次，650ms 后还没弹（imeHeight 仍是 0）再请求一次。
+     */
+    private void requestKeyboard() {
         card.postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -617,9 +704,16 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
                 if (editing && imeHeight == 0) Ui.showKeyboard(card.editText());
             }
         }, 650);
-        animateGeo(1f);
+    }
+
+    /** 胶囊按钮进出：编辑时让位给键盘，收卡时回到原处。 */
+    private void showPill(boolean shown) {
         pill.animate().cancel();
-        pill.animate().alpha(0f).translationY(Ui.dp(this, 10)).setDuration(150).start();
+        pill.animate()
+                .alpha(shown ? 1f : 0f)
+                .translationY(shown ? 0f : Ui.dp(this, 10))
+                .setDuration(shown ? 200 : 150)
+                .start();
     }
 
     /** 把编辑框里的内容写回内存 + 落盘（不改变编辑状态）。 */
@@ -654,8 +748,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         // 高度收缩也在动画里逐帧完成，不再"先突然缩小再掉下"
         animateGeo(0f);
         Ui.hideKeyboard(card.editText());
-        pill.animate().cancel();
-        pill.animate().alpha(1f).translationY(0f).setDuration(200).start();
+        showPill(true);
     }
 
     private void clearCurrent() {
@@ -701,12 +794,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
             int i = store.getIndex();
             peer = new NoteCardView(this);
             peer.setBodyTextSize(bodySp);          // 相邻卡与当前卡字号一致
-            if (look != null) {
-                // 背景、字色、主题色都要一致，否则翻页时颜色会「跳」
-                peer.setLook(look.bg, look.ink, look.accent, look.art,
-                        look.veilColor, look.veil, look.isPhoto());
-                peer.setBold(Look.isBold(MainActivity.this));
-            }
+            if (look != null) applyLookTo(peer);
             FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(
                     card.getWidth(), card.getHeight());
             plp.leftMargin = card.getLeft();       // 卡片可能居中（横屏），不能用固定边距
@@ -788,8 +876,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         store.setIndex(target);
         store.save();
         destroyPeer();
-        card.setTranslationX(0f);
-        card.setAlpha(1f);
+        resetCardTransform();
         bindCurrent();
         // 新建后停在浏览态，等用户自己点进来写
     }
@@ -808,7 +895,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         root.setOnTouchListener(new View.OnTouchListener() {
             @Override
             public boolean onTouch(View v, MotionEvent e) {
-                if (drawerOpen) return true;
+                if (drawer.isOpen()) return true;
                 switch (e.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         // 必须在 DOWN 就消费掉，root 才会成为触摸目标，
@@ -848,24 +935,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
                     } catch (Throwable ignored) {
                     }
                 }
-                if (ime != imeHeight) {
-                    boolean wasUp = imeHeight > 0;
-                    imeHeight = ime;
-                    if (editing) {
-                        if (ime > 0) {
-                            imeShown = true;
-                            // 键盘收起过程中（高度递减）不拉高卡片：
-                            // 否则卡片会在下落动画开始前先"长高"，看起来像先变形再掉落
-                            if (lastIme < 0 || ime >= lastIme) clampHeight(availableH());
-                        } else if ((wasUp || imeShown)
-                                && System.currentTimeMillis() - editStartedAt > 350) {
-                            // 键盘被收回（按返回键等）：等同于失去焦点，收卡保存
-                            imeShown = false;
-                            card.removeCallbacks(endOnImeHidden);
-                            card.postDelayed(endOnImeHidden, 150);
-                        }
-                    }
-                }
+                if (ime != imeHeight) onImeChanged(ime);
                 lastIme = ime;
                 if (!editing && !busy()) layoutIdle();
                 return insets;
@@ -885,66 +955,47 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
                 clampHeight(h);
                 boolean nowIme = h < fullH - Ui.dp(MainActivity.this, 80);
                 if (nowIme) {
-                    imeShown = true;
-                    card.removeCallbacks(endOnImeHidden);
-                } else if (imeShown && System.currentTimeMillis() - editStartedAt > 350) {
-                    imeShown = false;
-                    card.removeCallbacks(endOnImeHidden);
-                    card.postDelayed(endOnImeHidden, 150);
+                    markImeShown();
+                } else if (imeShown && imeSettled()) {
+                    scheduleEndOnImeHidden();
                 }
-            }
-        });
-
-        pill.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                openDrawer();
-            }
-        });
-
-        scrim.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                closeDrawer();
-            }
-        });
-
-        findViewById(R.id.panel_close).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                closeDrawer();
             }
         });
     }
 
+    /**
+     * 新手势开始：清掉上一轮的选区、翻页替身和半路位移，重新记起点。
+     * 不清选区的话 MOVE 会一直命中「正在选字」分支，卡片从此滑不动。
+     */
+    private void beginGesture(MotionEvent e) {
+        card.clearSelection();
+        downX = e.getRawX();
+        downY = e.getRawY();
+        lastX = downX;
+        lastMoveT = e.getEventTime();
+        downT = System.currentTimeMillis();
+        vx = 0f;
+        swiping = false;
+        longPressFired = false;
+        card.removeCallbacks(longPressMark);
+        card.postDelayed(longPressMark, LONG_PRESS_MS);
+        destroyPeer();                      // 清掉上一次翻页可能残留的替身
+        card.animate().cancel();
+        // 上一次翻页动画被这一下按下打断时，卡片可能停在半路。
+        // 不归位的话，后面的位移是相对这个歪掉的位置算的，看起来就是"抖一下"。
+        resetCardTransform();
+    }
+
     /** 卡片上的手势：水平列表式翻页（跟手），轻点进入编辑。 */
     private void handleCardTouch(MotionEvent e) {
-        if (drawerOpen) return;
+        if (drawer.isOpen()) return;
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 if (editing) {
                     downT = 0;
                     return;
                 }
-                // 新手势先清掉上一次留下的文字选区：
-                // 否则 MOVE 会一直命中「正在选字」分支，卡片从此滑不动
-                card.clearSelection();
-                downX = e.getRawX();
-                downY = e.getRawY();
-                lastX = downX;
-                lastMoveT = e.getEventTime();
-                downT = System.currentTimeMillis();
-                vx = 0f;
-                swiping = false;
-                longPressFired = false;
-                card.removeCallbacks(longPressMark);
-                card.postDelayed(longPressMark, 420);   // 超过 420ms 视为长按（选字）
-                destroyPeer();                      // 清掉上一次翻页可能残留的替身
-                card.animate().cancel();
-                // 上一次翻页动画被这一下按下打断时，卡片可能停在半路。
-                // 不归位的话，后面的位移是相对这个歪掉的位置算的，看起来就是"抖一下"。
-                card.setTranslationX(0f);
-                card.setAlpha(1f);
+                beginGesture(e);
                 return;
 
             case MotionEvent.ACTION_MOVE:
@@ -976,7 +1027,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
                     destroyPeer();              // 拖动中途反向：换目标卡
                 }
                 if (pagerDir == 0) startPager(want);
-                float f = pagerDir != 0 ? 1f : 0.3f;   // 没有相邻卡时边界阻尼
+                float f = pagerDir != 0 ? 1f : EDGE_DAMP;   // 没有相邻卡时边界阻尼
                 card.setTranslationX(dx * f);
                 if (peer != null) {
                     peer.setTranslationX(dx * f + pagerDir * pageOff());
@@ -992,10 +1043,10 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
 
                 if (swiping) {
                     int w = Math.max(1, card.getWidth());
-                    boolean fast = Math.abs(vx) > 0.55f;
+                    boolean fast = Math.abs(vx) > FLICK_VELOCITY;
                     final int dir = pagerDir != 0 ? pagerDir : (ddx < 0 ? 1 : -1);
                     if (peer != null) {
-                        boolean complete = Math.abs(ddx) > w * 0.3f || fast;
+                        boolean complete = Math.abs(ddx) > w * FLICK_RATIO || fast;
                         settle(dir, complete);
                     } else {
                         bounceBack();               // 边界：没有相邻卡可滑
@@ -1025,7 +1076,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         if (card.isClearHit(x, y)) return;      // 让清除按钮自己处理
         if (card.handleLinkTap(x, y)) return;   // 点到网址：弹窗询问
         Ui.haptic(card);
-        enterEdit();
+        enterEdit(card.caretForTap(x, y));
     }
 
     private static boolean hitView(View v, float sx, float sy) {
@@ -1034,252 +1085,6 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         v.getLocationOnScreen(loc);
         return sx >= loc[0] && sx <= loc[0] + v.getWidth()
                 && sy >= loc[1] && sy <= loc[1] + v.getHeight();
-    }
-
-    // ---------------------------------------------------------------- drawer
-
-    private void openDrawer() {
-        if (drawerOpen) return;
-        if (editing) endEdit();
-        buildTiles(true);
-        drawerOpen = true;
-        panel.animate().cancel();
-        int ph = panel.getHeight();
-        if (ph <= 0) {
-            int w = Math.max(1, root.getWidth());
-            panel.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
-                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-            ph = panel.getMeasuredHeight();
-        }
-        panel.setTranslationY(ph);
-        panel.setVisibility(View.VISIBLE);
-        panel.animate().translationY(0f).setDuration(270)
-                .setInterpolator(new DecelerateInterpolator(1.7f)).start();
-        scrim.setVisibility(View.VISIBLE);
-        scrim.setAlpha(0f);
-        scrim.animate().alpha(1f).setDuration(210).start();
-        pill.animate().cancel();
-        pill.animate().alpha(1f).setDuration(150).start();
-    }
-
-    private void closeDrawer() {
-        if (!drawerOpen) return;
-        drawerOpen = false;
-        panel.animate().cancel();
-        panel.animate().translationY(panel.getHeight()).setDuration(200)
-                .setInterpolator(new AccelerateInterpolator(1.2f))
-                .withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        panel.setVisibility(View.INVISIBLE);
-                    }
-                }).start();
-        scrim.animate().alpha(0f).setDuration(180).withEndAction(new Runnable() {
-            @Override
-            public void run() {
-                scrim.setVisibility(View.GONE);
-            }
-        }).start();
-    }
-
-    private void buildTiles(boolean scrollToCurrent) {
-        panelList.removeAllViews();
-        int n = store.size();
-        panelCount.setText(n + " 条");
-        for (int i = 0; i < n; i += 2) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            rlp.bottomMargin = Ui.dp(this, 12);
-            row.setLayoutParams(rlp);
-            row.addView(makeTile(i), tileLp(true));
-            if (i + 1 < n) {
-                row.addView(makeTile(i + 1), tileLp(false));
-            } else {
-                View gap = new View(this);
-                row.addView(gap, tileLp(false));
-            }
-            panelList.addView(row);
-        }
-        final int curRow = store.getIndex() / 2;
-        final int keepScroll = panelScroll.getScrollY();
-        panelScroll.post(new Runnable() {
-            @Override
-            public void run() {
-                if (panelScroll.getHeight() <= 0) return;
-                if (scrollToCurrent) {
-                    View row = panelList.getChildAt(curRow);
-                    if (row != null) {
-                        panelScroll.scrollTo(0, Math.max(0, row.getTop() - Ui.dp(MainActivity.this, 6)));
-                    }
-                } else {
-                    panelScroll.scrollTo(0, keepScroll);
-                }
-            }
-        });
-        panelScroll.post(new Runnable() {
-            @Override
-            public void run() {
-                int max = Math.round(availableH() * 0.62f);
-                int header = Ui.dp(MainActivity.this, 14 + 4 + 16 + 30);
-                if (panel.getHeight() > max) {
-                    LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams)
-                            panelScroll.getLayoutParams();
-                    lp.height = Math.max(Ui.dp(MainActivity.this, 160), max - header);
-                    panelScroll.setLayoutParams(lp);
-                }
-            }
-        });
-    }
-
-    /**
-     * 抽屉条目底：非当前页是极淡的主题色，当前页白底 + 主题色描边。
-     * 以前用 bg_tile / bg_tile_now 两张固定色的 drawable，主题色一变就断层。
-     */
-    private android.graphics.drawable.Drawable tileBg(boolean now) {
-        android.graphics.drawable.GradientDrawable g =
-                new android.graphics.drawable.GradientDrawable();
-        g.setCornerRadius(Ui.dp(this, 16));
-        if (now) {
-            g.setColor(0xFFFFFFFF);
-            g.setStroke(Math.max(1, Ui.dp(this, 1.2f)), accentColor);
-        } else {
-            g.setColor(Ui.blend(accentColor, 0xFFFFFFFF, 0.94f));
-        }
-        return g;
-    }
-
-    private LinearLayout.LayoutParams tileLp(boolean left) {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                0, Ui.dp(this, 108), 1f);
-        if (left) lp.rightMargin = Ui.dp(this, 6);
-        else lp.leftMargin = Ui.dp(this, 6);
-        return lp;
-    }
-
-    private View makeTile(final int idx) {
-        NoteStore.Note n = store.notes().get(idx);
-        LinearLayout tile = new LinearLayout(this);
-        tile.setOrientation(LinearLayout.VERTICAL);
-        tile.setBackground(tileBg(idx == store.getIndex()));
-        int p = Ui.dp(this, 14);
-        tile.setPadding(p, Ui.dp(this, 12), p, Ui.dp(this, 12));
-        tile.setClickable(true);
-        tile.setFocusable(true);
-
-        TextView num = new TextView(this);
-        num.setText(String.valueOf(idx + 1));
-        num.setTextSize(11);
-        num.setTextColor(idx == store.getIndex()
-                ? accentColor
-                : Ui.blend(accentColor, 0xFFFFFFFF, 0.55f));
-        num.setLetterSpacing(0.16f);
-        num.setIncludeFontPadding(false);
-        tile.addView(num);
-
-        TextView body = new TextView(this);
-        body.setText(NoteStore.isBlank(n) ? "空白记录" : Ui.preview(n.text));
-        body.setTextSize(13);
-        body.setTextColor(getResources().getColor(
-                NoteStore.isBlank(n) ? R.color.hint : R.color.ink));
-        body.setMaxLines(3);
-        body.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        body.setLineSpacing(0f, 1.25f);
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
-        blp.topMargin = Ui.dp(this, 7);
-        tile.addView(body, blp);
-
-        tile.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View v) {
-                confirmDeleteTile(idx);
-                return true;
-            }
-        });
-        tile.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                closeDrawer();
-                // 切换走时当前卡仍空白：自动删除（索引会因删除而偏移，需要修正）
-                int target = idx;
-                int cur = store.getIndex();
-                if (target != cur && NoteStore.isBlank(store.current())
-                        && store.size() > 1) {
-                    store.removeAt(cur);
-                    if (target > cur) target--;
-                }
-                if (target != store.getIndex()) {
-                    store.setIndex(target);
-                    store.save();
-                    bindCurrent();
-                    card.setAlpha(0f);
-                    card.animate().alpha(1f).setDuration(220).start();
-                }
-            }
-        });
-        return tile;
-    }
-
-    /** 抽屉里长按某条记录：确认后直接删除该卡片。 */
-    private void confirmDeleteTile(final int idx) {
-        if (store.size() <= 1) {
-            android.widget.Toast.makeText(this, "只剩这一条了", android.widget.Toast.LENGTH_SHORT).show();
-            return;
-        }
-        try {
-            new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle("删除第 " + (idx + 1) + " 条记录？")
-                    .setMessage("删除后无法恢复。")
-                    .setPositiveButton("删除", new android.content.DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(android.content.DialogInterface d, int w) {
-                            deleteTile(idx);
-                        }
-                    })
-                    .setNegativeButton("取消", null)
-                    .show();
-        } catch (Throwable t) {
-            deleteTile(idx);
-        }
-    }
-
-    private void deleteTile(int idx) {
-        int cur = store.getIndex();
-        boolean deletingCurrent = (idx == cur);
-        store.removeAt(idx);
-        if (deletingCurrent) {
-            store.setIndex(Math.max(0, Math.min(idx - 1, store.size() - 1)));
-        } else if (idx < cur) {
-            store.setIndex(cur - 1);
-        }
-        store.save();
-        bindCurrent();
-        Ui.haptic(card);
-        android.widget.Toast.makeText(this, "已删除", android.widget.Toast.LENGTH_SHORT).show();
-        if (deletingCurrent) {
-            card.setAlpha(0f);
-            card.animate().alpha(1f).setDuration(200).start();
-        }
-        if (drawerOpen) buildTiles(false);
-        else panelCount.setText(store.size() + " 条");
-    }
-
-    /** 抽屉里的「新建」：末尾追加一张空白卡并跳过去。 */
-    private void addFromDrawer() {
-        closeDrawer();
-        if (NoteStore.isBlank(store.current())) {
-            // 已经站在一张空白卡上：只剩这一张就什么都不做，否则先按规则清掉它
-            if (store.size() <= 1) return;
-            store.removeAt(store.getIndex());
-        }
-        store.addNote();
-        store.setIndex(store.size() - 1);
-        store.save();
-        bindCurrent();
-        card.setAlpha(0f);
-        card.animate().alpha(1f).setDuration(220).start();
     }
 
     // ------------------------------------------------------------- lifecycle
@@ -1304,8 +1109,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
         store.save();
         bindCurrent();
         Ui.haptic(card);
-        card.setAlpha(0f);
-        card.animate().alpha(1f).setDuration(180).start();
+        fadeInCard();
     }
 
     /** 点正文里的网址：先问一句，不直接跳浏览器。 */
@@ -1380,7 +1184,7 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
     public void onConfigurationChanged(android.content.res.Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         try {
-            if (drawerOpen) closeDrawer();
+            if (drawer.isOpen()) drawer.close();
             if (geoAnim != null) geoAnim.cancel();
             // 旧方向下的键盘高度对新方向没有意义，先清掉，等 insets 重发
             imeHeight = 0;
@@ -1408,7 +1212,17 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
      */
     void showSettings() {
         if (settingsPanel != null || root == null) return;
-        SettingsPanel p = new SettingsPanel(this);
+        SettingsPanel p = new SettingsPanel(this, new SettingsPanel.Host() {
+            @Override
+            public void onClose() {
+                hideSettings();
+            }
+
+            @Override
+            public void onLookChanged() {
+                if (card != null) applyLook();
+            }
+        });
         p.setLayoutParams(new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         p.setElevation(Ui.dp(this, 120));   // 盖过抽屉面板(50dp)与遮罩(40dp)
@@ -1468,8 +1282,8 @@ public class MainActivity extends Activity implements NoteCardView.Listener {
             hideSettings();
             return;
         }
-        if (drawerOpen) {
-            closeDrawer();
+        if (drawer.isOpen()) {
+            drawer.close();
             return;
         }
         if (editing) {
